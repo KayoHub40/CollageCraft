@@ -1,0 +1,3034 @@
+<!-- title: CollageCraft Photo Collage Maker -->
+<!-- type: html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free Photo Collage Maker Online | Create Beautiful Collages</title>
+  <meta name="description" content="Create beautiful photo collages online for free. Upload pictures, choose creative layouts, customize backgrounds, and download high-quality collages instantly.">
+  <meta name="theme-color" content="#7357f5">
+  <link rel="canonical" href="https://example.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Photo Collage Maker Online">
+  <meta property="og:description" content="Combine photos, customize layouts and download beautiful collages in your browser.">
+  <meta property="og:image" content="https://example.com/og-image.jpg">
+  <meta property="og:url" content="https://example.com/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Photo Collage Maker Online">
+  <meta name="twitter:description" content="Create and download photo collages directly in your browser.">
+  <meta name="twitter:image" content="https://example.com/og-image.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"CollageCraft Photo Collage Maker",
+    "applicationCategory":"MultimediaApplication",
+    "operatingSystem":"Any",
+    "browserRequirements":"Modern browser with JavaScript and Canvas support",
+    "description":"A free browser-based photo collage maker with layouts, backgrounds, filters, text and high-resolution export.",
+    "offers":{
+      "@type":"Offer",
+      "price":"0",
+      "priceCurrency":"USD"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"Is this photo collage maker free?",
+        "acceptedAnswer":{"@type":"Answer","text":"Yes. You can create and download photo collages for free using the online editor."}
+      },
+      {
+        "@type":"Question",
+        "name":"Do I need to create an account?",
+        "acceptedAnswer":{"@type":"Answer","text":"No. You can use the collage maker directly in your browser without registering."}
+      },
+      {
+        "@type":"Question",
+        "name":"Are my photos uploaded to a server?",
+        "acceptedAnswer":{"@type":"Answer","text":"No. Image processing happens locally in your browser."}
+      },
+      {
+        "@type":"Question",
+        "name":"Can I download my collage?",
+        "acceptedAnswer":{"@type":"Answer","text":"Yes. You can export your finished collage as a PNG or JPEG image."}
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --brand:#7357f5;
+      --brand-2:#a78bfa;
+      --accent:#f472b6;
+      --ink:#1e2030;
+      --muted:#717687;
+      --line:#e8e9f0;
+      --background:#f8f9fc;
+      --card:#fff;
+      --success:#16a36a;
+      --danger:#dc3f57;
+      --shadow:0 18px 50px rgba(38,31,82,.11);
+      --radius:20px;
+    }
+
+    * { box-sizing:border-box; }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:86px;
+    }
+
+    body {
+      margin:0;
+      overflow-x:hidden;
+      background:var(--background);
+      color:var(--ink);
+      font-family:Inter,Manrope,ui-sans-serif,system-ui,-apple-system,
+        BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.55;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font:inherit;
+    }
+
+    button,
+    [role="button"] {
+      cursor:pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline:3px solid rgba(115,87,245,.35);
+      outline-offset:3px;
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    img {
+      display:block;
+      max-width:100%;
+    }
+
+    .container {
+      width:min(1200px,calc(100% - 32px));
+      margin-inline:auto;
+    }
+
+    .hidden {
+      display:none !important;
+    }
+
+    .eyebrow {
+      color:var(--brand);
+      font-size:.76rem;
+      font-weight:850;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .section {
+      padding:76px 0;
+    }
+
+    .section.alt {
+      background:#fff;
+    }
+
+    .section-heading {
+      max-width:760px;
+      margin:0 auto 34px;
+      text-align:center;
+    }
+
+    .section-heading h2 {
+      margin:8px 0 10px;
+      font-size:clamp(1.9rem,4vw,2.75rem);
+      line-height:1.12;
+      letter-spacing:-.035em;
+    }
+
+    .section-heading p {
+      margin:0;
+      color:var(--muted);
+    }
+
+    .primary,
+    .secondary,
+    .tool-button {
+      min-height:42px;
+      border:0;
+      border-radius:12px;
+      padding:10px 17px;
+      font-weight:780;
+      transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;
+    }
+
+    .primary {
+      color:#fff;
+      background:linear-gradient(135deg,var(--brand),#8e68f7);
+      box-shadow:0 9px 24px rgba(115,87,245,.25);
+    }
+
+    .primary:hover {
+      transform:translateY(-2px);
+      box-shadow:0 14px 29px rgba(115,87,245,.34);
+    }
+
+    .secondary,
+    .tool-button {
+      color:var(--ink);
+      background:#fff;
+      border:1px solid var(--line);
+    }
+
+    .secondary:hover,
+    .tool-button:hover {
+      border-color:#c9c1fb;
+      background:#f8f6ff;
+    }
+
+    .tool-button:disabled {
+      cursor:not-allowed;
+      opacity:.45;
+    }
+
+    .danger {
+      color:var(--danger);
+    }
+
+    /* Header */
+    .topbar {
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid var(--line);
+      background:rgba(255,255,255,.9);
+      backdrop-filter:blur(16px);
+    }
+
+    .navigation {
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:1.12rem;
+      font-weight:880;
+    }
+
+    .brand-mark {
+      width:39px;
+      height:39px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:3px;
+      padding:8px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--brand),var(--accent));
+      box-shadow:0 8px 24px rgba(115,87,245,.3);
+    }
+
+    .brand-mark i {
+      border-radius:3px;
+      background:#fff;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      font-size:.9rem;
+      font-weight:680;
+    }
+
+    .nav-links a:hover {
+      color:var(--brand);
+    }
+
+    .mobile-menu {
+      display:none;
+      width:44px;
+      height:42px;
+      border:1px solid var(--line);
+      border-radius:11px;
+      background:#fff;
+    }
+
+    /* Advertisements */
+    .ad-placement {
+      display:none;
+      min-height:80px;
+      margin:18px auto;
+      align-items:center;
+      justify-content:center;
+      padding:12px;
+      border:1px dashed #d5d7e0;
+      border-radius:14px;
+      background:#f2f3f7;
+      color:#8b8f9d;
+      text-align:center;
+    }
+
+    .ad-placement small {
+      letter-spacing:.09em;
+      text-transform:uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      padding:56px 0 48px;
+      overflow:hidden;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:1.03fr .97fr;
+      gap:58px;
+      align-items:center;
+    }
+
+    h1 {
+      margin:14px 0 20px;
+      font-size:clamp(2.6rem,5.3vw,4.65rem);
+      line-height:1.01;
+      letter-spacing:-.055em;
+    }
+
+    .gradient-text {
+      color:transparent;
+      background:linear-gradient(90deg,var(--brand),var(--accent));
+      background-clip:text;
+      -webkit-background-clip:text;
+    }
+
+    .hero-copy > p {
+      max-width:650px;
+      color:var(--muted);
+      font-size:1.08rem;
+    }
+
+    .hero-actions {
+      display:flex;
+      gap:12px;
+      margin:27px 0;
+    }
+
+    .trust {
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      color:#555a6b;
+      font-size:.86rem;
+      font-weight:680;
+    }
+
+    .trust span::before {
+      content:"✓";
+      margin-right:6px;
+      color:var(--success);
+      font-weight:900;
+    }
+
+    .hero-art {
+      position:relative;
+      max-width:530px;
+      margin:auto;
+      padding:20px;
+      border-radius:30px;
+      background:#fff;
+      box-shadow:var(--shadow);
+      transform:rotate(1.5deg);
+    }
+
+    .hero-art::before {
+      content:"";
+      position:absolute;
+      inset:-35px;
+      z-index:-1;
+      opacity:.25;
+      background:radial-gradient(circle,var(--brand-2),transparent 65%);
+    }
+
+    .mosaic {
+      aspect-ratio:1.12;
+      display:grid;
+      grid-template:repeat(2,1fr)/repeat(3,1fr);
+      gap:10px;
+    }
+
+    .mosaic div {
+      border-radius:14px;
+      background-position:center;
+      background-size:cover;
+    }
+
+    .mosaic div:first-child {
+      grid-row:span 2;
+    }
+
+    .mosaic div:nth-child(2) {
+      grid-column:span 2;
+    }
+
+    .mosaic-1 { background:linear-gradient(145deg,#f5b383,#744d75); }
+    .mosaic-2 { background:linear-gradient(145deg,#7bc4d0,#59638d); }
+    .mosaic-3 { background:linear-gradient(145deg,#f4ca79,#ca657c); }
+    .mosaic-4 { background:linear-gradient(145deg,#79c89b,#3e6087); }
+
+    /* Editor */
+    .editor-section {
+      padding:32px 0 78px;
+    }
+
+    .editor {
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:25px;
+      background:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .editor-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:13px 18px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .editor-toolbar {
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:7px;
+    }
+
+    .tool-button {
+      min-height:36px;
+      padding:7px 11px;
+      font-size:.8rem;
+    }
+
+    .download-button {
+      color:#fff;
+      border-color:var(--brand);
+      background:var(--brand);
+    }
+
+    .editor-grid {
+      min-height:650px;
+      display:grid;
+      grid-template-columns:250px minmax(0,1fr) 290px;
+    }
+
+    .panel {
+      overflow:auto;
+      padding:17px;
+      background:#fff;
+    }
+
+    .left-panel {
+      border-right:1px solid var(--line);
+    }
+
+    .right-panel {
+      border-left:1px solid var(--line);
+    }
+
+    .panel h3 {
+      margin:4px 0 13px;
+      font-size:.95rem;
+    }
+
+    .drop-zone {
+      padding:25px 12px;
+      border:2px dashed #cec8f8;
+      border-radius:17px;
+      background:#faf9ff;
+      text-align:center;
+      transition:transform .2s,background .2s,border-color .2s;
+    }
+
+    .drop-zone.dragging {
+      border-color:var(--brand);
+      background:#eeeaff;
+      transform:scale(1.01);
+    }
+
+    .drop-icon {
+      width:48px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      margin:0 auto 10px;
+      border-radius:15px;
+      background:#ece8ff;
+      color:var(--brand);
+      font-size:1.5rem;
+      font-weight:800;
+    }
+
+    .drop-zone strong {
+      display:block;
+      font-size:.9rem;
+    }
+
+    .drop-zone p {
+      margin:5px 0 12px;
+      color:var(--muted);
+      font-size:.74rem;
+    }
+
+    .photo-heading {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin:17px 0 8px;
+    }
+
+    .small-action {
+      padding:4px;
+      border:0;
+      color:var(--brand);
+      background:none;
+      font-size:.76rem;
+      font-weight:780;
+    }
+
+    .photo-list {
+      max-height:330px;
+      display:grid;
+      gap:8px;
+      overflow:auto;
+    }
+
+    .photo-item {
+      display:grid;
+      grid-template-columns:45px minmax(0,1fr) 29px;
+      align-items:center;
+      gap:8px;
+      padding:6px;
+      border:1px solid var(--line);
+      border-radius:11px;
+      background:#fff;
+      cursor:grab;
+    }
+
+    .photo-item.active {
+      border-color:var(--brand);
+      box-shadow:0 0 0 2px #eeeaff;
+    }
+
+    .photo-item img {
+      width:45px;
+      height:45px;
+      border-radius:8px;
+      object-fit:cover;
+    }
+
+    .photo-name {
+      overflow:hidden;
+      font-size:.74rem;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .photo-remove {
+      width:27px;
+      height:27px;
+      border:0;
+      border-radius:8px;
+      background:#f2f2f6;
+    }
+
+    .privacy-note {
+      margin-top:13px;
+      color:var(--muted);
+      font-size:.71rem;
+    }
+
+    .workspace {
+      position:relative;
+      min-width:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:#eef0f6;
+    }
+
+    .canvas-shell {
+      max-width:100%;
+      max-height:580px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      filter:drop-shadow(0 15px 25px rgba(32,35,55,.17));
+    }
+
+    #collageCanvas {
+      display:block;
+      max-width:100%;
+      max-height:580px;
+      border-radius:4px;
+      background:#fff;
+    }
+
+    .empty-state {
+      position:absolute;
+      max-width:320px;
+      color:#777c8c;
+      text-align:center;
+      pointer-events:none;
+    }
+
+    .empty-state strong {
+      display:block;
+      margin-bottom:5px;
+      color:#373a49;
+    }
+
+    .settings-group {
+      padding:3px 1px 12px;
+    }
+
+    .group-title {
+      margin:5px 0 8px;
+      font-size:.78rem;
+      font-weight:800;
+    }
+
+    .control {
+      margin-bottom:13px;
+    }
+
+    .control label,
+    .control-label {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:6px;
+      font-size:.76rem;
+      font-weight:740;
+    }
+
+    .control input[type="range"] {
+      width:100%;
+      accent-color:var(--brand);
+    }
+
+    .control input[type="color"] {
+      width:100%;
+      height:38px;
+      padding:3px;
+      border:1px solid var(--line);
+      border-radius:9px;
+      background:#fff;
+    }
+
+    .control select,
+    .control input[type="text"],
+    .control input[type="number"],
+    .control textarea {
+      width:100%;
+      padding:9px 10px;
+      border:1px solid var(--line);
+      border-radius:9px;
+      background:#fff;
+    }
+
+    .control textarea {
+      min-height:62px;
+      resize:vertical;
+    }
+
+    .layout-filters,
+    .segmented,
+    .sticker-row,
+    .swatches {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+
+    .layout-filters {
+      margin-bottom:9px;
+    }
+
+    .layout-filters button,
+    .segmented button,
+    .sticker-row button,
+    .swatch {
+      min-height:34px;
+      border:1px solid var(--line);
+      border-radius:9px;
+      background:#fff;
+      font-size:.7rem;
+    }
+
+    .layout-filters button,
+    .segmented button {
+      padding:6px 9px;
+    }
+
+    .layout-filters button.active,
+    .segmented button.active {
+      color:#fff;
+      border-color:var(--brand);
+      background:var(--brand);
+    }
+
+    .layout-list {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:7px;
+      margin-bottom:16px;
+    }
+
+    .layout-option {
+      min-height:50px;
+      display:grid;
+      gap:2px;
+      padding:5px;
+      border:1px solid var(--line);
+      border-radius:9px;
+      background:#fff;
+    }
+
+    .layout-option.active {
+      border-color:var(--brand);
+      box-shadow:0 0 0 2px #eeeaff;
+    }
+
+    .layout-option i {
+      display:block;
+      border-radius:2px;
+      background:#dcd8fb;
+    }
+
+    .preview-grid { grid-template:1fr 1fr/1fr 1fr; }
+    .preview-horizontal { grid-template:1fr/1fr 1fr; }
+    .preview-vertical { grid-template:1fr 1fr/1fr; }
+    .preview-strips { grid-template:1fr/repeat(3,1fr); }
+    .preview-featured { grid-template:1fr 1fr/1.7fr 1fr; }
+    .preview-featured i:first-child { grid-row:span 2; }
+    .preview-magazine { grid-template:1.2fr 1fr/1fr 1fr; }
+    .preview-magazine i:first-child { grid-column:span 2; }
+
+    .swatch {
+      width:30px;
+      min-height:30px;
+      padding:0;
+    }
+
+    .sticker-row button {
+      min-width:36px;
+      padding:5px 9px;
+      font-size:1.05rem;
+    }
+
+    .status {
+      color:var(--muted);
+      font-size:.72rem;
+    }
+
+    /* Content */
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card {
+      padding:22px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      transition:transform .2s,box-shadow .2s;
+    }
+
+    .alt .card {
+      background:var(--background);
+    }
+
+    .card:hover {
+      transform:translateY(-4px);
+      box-shadow:var(--shadow);
+    }
+
+    .card-icon {
+      width:46px;
+      height:46px;
+      display:grid;
+      place-items:center;
+      margin-bottom:14px;
+      border-radius:14px;
+      background:#eeeaff;
+      color:var(--brand);
+      font-size:1.24rem;
+      font-weight:800;
+    }
+
+    .card h3 {
+      margin:0 0 7px;
+      font-size:1rem;
+    }
+
+    .card p {
+      margin:0;
+      color:var(--muted);
+      font-size:.85rem;
+    }
+
+    .steps {
+      counter-reset:steps;
+    }
+
+    .steps .card::before {
+      counter-increment:steps;
+      content:counter(steps);
+      width:31px;
+      height:31px;
+      display:grid;
+      place-items:center;
+      margin-bottom:13px;
+      border-radius:50%;
+      color:#fff;
+      background:var(--brand);
+      font-weight:850;
+    }
+
+    .templates {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:17px;
+    }
+
+    .template {
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:17px;
+      background:#fff;
+    }
+
+    .template-preview {
+      height:150px;
+      display:grid;
+      gap:5px;
+      padding:11px;
+    }
+
+    .template-preview i {
+      border-radius:7px;
+      background:rgba(255,255,255,.82);
+    }
+
+    .template-minimal {
+      grid-template:1fr 1fr/1fr 1fr;
+      background:#ddd7ff;
+    }
+
+    .template-birthday {
+      grid-template:1fr 1fr/1.7fr 1fr;
+      background:linear-gradient(135deg,#ffd0bb,#f59bb9);
+    }
+
+    .template-birthday i:first-child {
+      grid-row:span 2;
+    }
+
+    .template-travel {
+      grid-template:1fr/repeat(3,1fr);
+      background:linear-gradient(135deg,#78c8d0,#7367bc);
+    }
+
+    .template-modern {
+      grid-template:1.2fr 1fr/1fr 1fr;
+      background:#23243a;
+    }
+
+    .template-modern i:first-child {
+      grid-column:span 2;
+    }
+
+    .template-info {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      padding:13px;
+    }
+
+    .template-info b {
+      font-size:.84rem;
+    }
+
+    .template-info button {
+      border:0;
+      color:var(--brand);
+      background:none;
+      font-weight:780;
+    }
+
+    .idea-button {
+      display:inline-block;
+      margin-top:13px;
+      color:var(--brand);
+      font-size:.8rem;
+      font-weight:780;
+    }
+
+    .faq {
+      max-width:840px;
+      margin:auto;
+    }
+
+    details {
+      margin:9px 0;
+      padding:0 17px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fff;
+    }
+
+    summary {
+      padding:16px 3px;
+      list-style:none;
+      cursor:pointer;
+      font-weight:750;
+    }
+
+    summary::-webkit-details-marker {
+      display:none;
+    }
+
+    summary::after {
+      content:"+";
+      float:right;
+      color:var(--brand);
+      font-size:1.2rem;
+    }
+
+    details[open] summary::after {
+      content:"−";
+    }
+
+    details p {
+      margin:0 0 17px;
+      color:var(--muted);
+      font-size:.89rem;
+    }
+
+    .seo-copy {
+      max-width:900px;
+      color:#555a69;
+    }
+
+    .seo-copy h2,
+    .seo-copy h3 {
+      color:var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      padding:52px 0 25px;
+      color:#fff;
+      background:#1f2030;
+    }
+
+    .footer-grid {
+      display:grid;
+      grid-template-columns:1.5fr 1fr 1fr;
+      gap:35px;
+    }
+
+    footer p,
+    footer a {
+      color:#b9bbc8;
+      font-size:.85rem;
+    }
+
+    .footer-links {
+      display:grid;
+      align-content:start;
+      gap:8px;
+    }
+
+    .copyright {
+      margin-top:36px;
+      padding-top:20px;
+      border-top:1px solid #353747;
+      color:#979aaa;
+      font-size:.79rem;
+    }
+
+    /* Modal and toast */
+    .modal {
+      position:fixed;
+      inset:0;
+      z-index:100;
+      display:grid;
+      place-items:center;
+      padding:18px;
+      background:rgba(25,25,38,.62);
+    }
+
+    .modal-card {
+      width:min(460px,100%);
+      max-height:calc(100vh - 36px);
+      overflow:auto;
+      padding:23px;
+      border-radius:20px;
+      background:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .modal-card h2 {
+      margin:0 0 19px;
+    }
+
+    .modal-actions {
+      display:flex;
+      justify-content:flex-end;
+      gap:8px;
+      margin-top:18px;
+    }
+
+    .toast {
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:120;
+      max-width:min(360px,calc(100% - 40px));
+      padding:12px 17px;
+      border-radius:12px;
+      color:#fff;
+      background:#242535;
+      box-shadow:var(--shadow);
+      opacity:0;
+      transform:translateY(100px);
+      transition:opacity .25s,transform .25s;
+    }
+
+    .toast.show {
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width:1080px) {
+      .editor-grid {
+        grid-template-columns:220px minmax(0,1fr);
+      }
+
+      .right-panel {
+        grid-column:1/-1;
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:15px;
+        border-top:1px solid var(--line);
+        border-left:0;
+      }
+
+      .right-panel > h3,
+      .right-panel > .status {
+        grid-column:1/-1;
+      }
+    }
+
+    @media (max-width:820px) {
+      .nav-links {
+        position:absolute;
+        top:72px;
+        right:0;
+        left:0;
+        display:none;
+        flex-direction:column;
+        padding:19px;
+        background:#fff;
+        box-shadow:var(--shadow);
+      }
+
+      .nav-links.open {
+        display:flex;
+      }
+
+      .navigation > .primary {
+        display:none;
+      }
+
+      .mobile-menu {
+        display:block;
+      }
+
+      .hero-grid {
+        grid-template-columns:1fr;
+      }
+
+      .hero {
+        padding-top:36px;
+      }
+
+      .editor-grid {
+        display:flex;
+        flex-direction:column;
+      }
+
+      .left-panel {
+        border-right:0;
+        border-bottom:1px solid var(--line);
+      }
+
+      .photo-list {
+        max-height:230px;
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .workspace {
+        min-height:440px;
+        padding:14px;
+      }
+
+      .right-panel {
+        display:block;
+      }
+
+      .cards {
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .templates {
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns:1fr 1fr;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column:1/-1;
+      }
+    }
+
+    @media (max-width:540px) {
+      .container {
+        width:min(100% - 20px,1200px);
+      }
+
+      h1 {
+        font-size:2.55rem;
+      }
+
+      .hero-actions {
+        flex-direction:column;
+      }
+
+      .hero-actions button {
+        width:100%;
+      }
+
+      .editor-header {
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .editor-toolbar {
+        width:100%;
+      }
+
+      .tool-button {
+        flex:1;
+      }
+
+      .photo-list {
+        grid-template-columns:1fr;
+      }
+
+      .workspace {
+        min-height:340px;
+      }
+
+      .cards,
+      .templates,
+      .footer-grid {
+        grid-template-columns:1fr;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column:auto;
+      }
+
+      .modal-actions {
+        flex-direction:column-reverse;
+      }
+
+      .modal-actions button {
+        width:100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container navigation">
+      <a class="brand" href="#home" aria-label="CollageCraft home">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        CollageCraft
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#editor">Create Collage</a>
+        <a href="#templates">Templates</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <button class="primary" type="button" data-scroll="#editor">Start Creating</button>
+      <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- ADSTERRA HEADER BANNER START -->
+  <!-- PASTE YOUR ADSTERRA HEADER BANNER CODE INSIDE THIS CONTAINER -->
+  <div class="container ad-placement" id="adHeader">
+    <small>Advertisement</small>
+  </div>
+  <!-- ADSTERRA HEADER BANNER END -->
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Free online creative tool</span>
+          <h1>Create Stunning <span class="gradient-text">Photo Collages</span> Online for Free</h1>
+          <p>Combine your favorite photos into beautiful collages. Choose from creative layouts, customize backgrounds, adjust spacing, and download your creation in seconds.</p>
+
+          <div class="hero-actions">
+            <button class="primary" type="button" data-scroll="#editor">Create Your Collage</button>
+            <button class="secondary" type="button" data-scroll="#templates">Explore Layouts</button>
+          </div>
+
+          <div class="trust">
+            <span>100% Free to Use</span>
+            <span>No Account Required</span>
+            <span>Your Photos Stay Private</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Decorative collage preview">
+          <div class="mosaic">
+            <div class="mosaic-1"></div>
+            <div class="mosaic-2"></div>
+            <div class="mosaic-3"></div>
+            <div class="mosaic-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADSTERRA HERO BANNER START -->
+    <!-- PASTE YOUR ADSTERRA RESPONSIVE BANNER CODE INSIDE THIS CONTAINER -->
+    <div class="container ad-placement" id="adHero">
+      <small>Advertisement</small>
+    </div>
+    <!-- ADSTERRA HERO BANNER END -->
+
+    <section class="editor-section" id="editor">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Collage editor</span>
+          <h2>Turn Your Photos Into a Beautiful Design</h2>
+          <p>Your photos are decoded and processed locally in your browser.</p>
+        </div>
+
+        <div class="editor">
+          <div class="editor-header">
+            <strong>Untitled Collage</strong>
+
+            <div class="editor-toolbar">
+              <button class="tool-button" id="undoButton" type="button" title="Undo">↶ Undo</button>
+              <button class="tool-button" id="redoButton" type="button" title="Redo">↷ Redo</button>
+              <button class="tool-button" id="resetButton" type="button">Reset</button>
+              <button class="tool-button danger" id="startOverButton" type="button">Start Over</button>
+              <button class="tool-button download-button" id="openExportButton" type="button">Download</button>
+            </div>
+          </div>
+
+          <div class="editor-grid">
+            <aside class="panel left-panel" aria-label="Photo management">
+              <h3>Your Photos</h3>
+
+              <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload photos">
+                <div class="drop-icon" aria-hidden="true">⇧</div>
+                <strong>Drag &amp; Drop Your Photos Here</strong>
+                <p>or click to browse your device<br>JPG, PNG, WebP or GIF · maximum 24 photos</p>
+                <button class="primary" id="browseButton" type="button">Choose Photos</button>
+                <input class="hidden" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+              </div>
+
+              <div class="photo-heading">
+                <span id="photoCount">0 photos</span>
+                <button class="small-action" id="clearPhotosButton" type="button">Clear all</button>
+              </div>
+
+              <div class="photo-list" id="photoList" aria-live="polite"></div>
+
+              <p class="privacy-note">Your images remain on your device and are not uploaded by this editor.</p>
+
+              <!-- ADSTERRA SIDEBAR AD START -->
+              <!-- PASTE YOUR ADSTERRA 300x250 SIDEBAR CODE INSIDE THIS CONTAINER -->
+              <div class="ad-placement" id="adSidebar">
+                <small>Advertisement</small>
+              </div>
+              <!-- ADSTERRA SIDEBAR AD END -->
+            </aside>
+
+            <div class="workspace">
+              <div class="canvas-shell">
+                <canvas id="collageCanvas" width="900" height="900" aria-label="Live collage preview"></canvas>
+              </div>
+
+              <div class="empty-state" id="emptyState">
+                <strong>Your collage will appear here</strong>
+                Upload some photos to get started.
+              </div>
+            </div>
+
+            <aside class="panel right-panel" aria-label="Collage settings">
+              <h3>Design Settings</h3>
+
+              <section class="settings-group">
+                <div class="group-title">Layouts</div>
+
+                <div class="layout-filters">
+                  <button class="active" type="button" data-layout-filter="all">All</button>
+                  <button type="button" data-layout-filter="basic">Basic</button>
+                  <button type="button" data-layout-filter="creative">Creative</button>
+                </div>
+
+                <div class="layout-list" id="layoutList">
+                  <button class="layout-option preview-grid active" type="button" data-layout="grid" data-category="basic" title="Adaptive grid">
+                    <i></i><i></i><i></i><i></i>
+                  </button>
+
+                  <button class="layout-option preview-horizontal" type="button" data-layout="horizontal" data-category="basic" title="Horizontal photos">
+                    <i></i><i></i>
+                  </button>
+
+                  <button class="layout-option preview-vertical" type="button" data-layout="vertical" data-category="basic" title="Vertical photos">
+                    <i></i><i></i>
+                  </button>
+
+                  <button class="layout-option preview-strips" type="button" data-layout="strips" data-category="creative" title="Editorial strips">
+                    <i></i><i></i><i></i>
+                  </button>
+
+                  <button class="layout-option preview-featured" type="button" data-layout="featured" data-category="creative" title="Featured photo">
+                    <i></i><i></i><i></i>
+                  </button>
+
+                  <button class="layout-option preview-magazine" type="button" data-layout="magazine" data-category="creative" title="Magazine layout">
+                    <i></i><i></i><i></i>
+                  </button>
+                </div>
+              </section>
+
+              <section class="settings-group">
+                <div class="control">
+                  <label for="ratioSelect">Canvas ratio</label>
+                  <select id="ratioSelect">
+                    <option value="1">1:1 Square</option>
+                    <option value=".8">4:5 Portrait</option>
+                    <option value="1.5">3:2 Landscape</option>
+                    <option value=".666667">2:3 Portrait</option>
+                    <option value="1.777778">16:9 Landscape</option>
+                    <option value=".5625">9:16 Story</option>
+                    <option value="1.333333">4:3 Landscape</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </div>
+
+                <div class="control hidden" id="customRatioControls">
+                  <label for="customWidth">Custom dimensions</label>
+                  <div class="segmented">
+                    <input id="customWidth" type="number" min="1" max="10000" value="1200" aria-label="Custom width">
+                    <input id="customHeight" type="number" min="1" max="10000" value="1200" aria-label="Custom height">
+                  </div>
+                </div>
+
+                <div class="control">
+                  <label for="spacingRange">Spacing <output id="spacingOutput">8px</output></label>
+                  <input id="spacingRange" type="range" min="0" max="40" value="8">
+                </div>
+
+                <div class="control">
+                  <label for="radiusRange">Corner radius <output id="radiusOutput">8px</output></label>
+                  <input id="radiusRange" type="range" min="0" max="50" value="8">
+                </div>
+
+                <div class="control">
+                  <label for="borderRange">Border width <output id="borderOutput">0px</output></label>
+                  <input id="borderRange" type="range" min="0" max="20" value="0">
+                </div>
+
+                <div class="control">
+                  <label for="borderColor">Border color</label>
+                  <input id="borderColor" type="color" value="#ffffff">
+                </div>
+              </section>
+
+              <section class="settings-group">
+                <div class="group-title">Background</div>
+
+                <div class="control">
+                  <label for="backgroundMode">Background style</label>
+                  <select id="backgroundMode">
+                    <option value="solid">Solid color</option>
+                    <option value="gradient">Gradient</option>
+                    <option value="transparent">Transparent PNG</option>
+                  </select>
+                </div>
+
+                <div class="swatches" aria-label="Background presets">
+                  <button class="swatch" type="button" data-background="#ffffff" style="background:#fff" title="White"></button>
+                  <button class="swatch" type="button" data-background="#111318" style="background:#111318" title="Black"></button>
+                  <button class="swatch" type="button" data-background="#fff3df" style="background:#fff3df" title="Cream"></button>
+                  <button class="swatch" type="button" data-background="#ffe0ec" style="background:#ffe0ec" title="Pink"></button>
+                  <button class="swatch" type="button" data-background="#eee8ff" style="background:#eee8ff" title="Lavender"></button>
+                  <button class="swatch" type="button" data-background="#dff1ff" style="background:#dff1ff" title="Blue"></button>
+                  <button class="swatch" type="button" data-background="#e2f5e9" style="background:#e2f5e9" title="Green"></button>
+                  <button class="swatch" type="button" data-background="#e9eaf0" style="background:#e9eaf0" title="Gray"></button>
+                </div>
+
+                <div class="control">
+                  <label for="backgroundColor">First color</label>
+                  <input id="backgroundColor" type="color" value="#ffffff">
+                </div>
+
+                <div class="control">
+                  <label for="backgroundColorTwo">Second color</label>
+                  <input id="backgroundColorTwo" type="color" value="#a78bfa">
+                </div>
+              </section>
+
+              <section class="settings-group">
+                <div class="group-title">Selected Photo</div>
+
+                <div class="control">
+                  <label for="filterSelect">Image filter</label>
+                  <select id="filterSelect">
+                    <option value="none">Original</option>
+                    <option value="grayscale(1)">Grayscale</option>
+                    <option value="sepia(1)">Sepia</option>
+                    <option value="brightness(1.2)">Brightness</option>
+                    <option value="contrast(1.3)">Contrast</option>
+                    <option value="saturate(1.55)">Saturation</option>
+                    <option value="sepia(.35) saturate(1.4)">Warm</option>
+                    <option value="hue-rotate(170deg) saturate(1.15)">Cool</option>
+                    <option value="sepia(.65) contrast(1.16)">Vintage</option>
+                  </select>
+                </div>
+
+                <div class="control">
+                  <label for="fitSelect">Image fit</label>
+                  <select id="fitSelect">
+                    <option value="cover">Cover</option>
+                    <option value="contain">Contain</option>
+                  </select>
+                </div>
+
+                <div class="segmented">
+                  <button id="rotateLeftButton" type="button">↶ 90°</button>
+                  <button id="rotateRightButton" type="button">↷ 90°</button>
+                  <button id="flipHorizontalButton" type="button">↔ Flip</button>
+                  <button id="flipVerticalButton" type="button">↕ Flip</button>
+                </div>
+              </section>
+
+              <section class="settings-group">
+                <div class="group-title">Text &amp; Decorations</div>
+
+                <div class="control">
+                  <label for="textInput">Collage text</label>
+                  <textarea id="textInput" maxlength="160" placeholder="Add a title or message"></textarea>
+                </div>
+
+                <div class="control">
+                  <label for="fontSelect">Font</label>
+                  <select id="fontSelect">
+                    <option value="Inter, sans-serif">Inter</option>
+                    <option value="Georgia, serif">Georgia</option>
+                    <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                    <option value="'Courier New', monospace">Courier</option>
+                  </select>
+                </div>
+
+                <div class="control">
+                  <label for="textSizeRange">Text size <output id="textSizeOutput">42px</output></label>
+                  <input id="textSizeRange" type="range" min="18" max="100" value="42">
+                </div>
+
+                <div class="control">
+                  <label for="textColor">Text color</label>
+                  <input id="textColor" type="color" value="#ffffff">
+                </div>
+
+                <div class="control">
+                  <label for="textPosition">Text position</label>
+                  <select id="textPosition">
+                    <option value="top">Top</option>
+                    <option value="center">Center</option>
+                    <option value="bottom" selected>Bottom</option>
+                  </select>
+                </div>
+
+                <div class="segmented">
+                  <button id="boldButton" type="button">Bold</button>
+                  <button id="italicButton" type="button">Italic</button>
+                  <button id="shadowButton" type="button">Shadow</button>
+                  <button id="removeTextButton" type="button">Remove</button>
+                </div>
+
+                <div class="sticker-row" aria-label="Add decoration">
+                  <button type="button" data-sticker="♥" title="Add heart">♥</button>
+                  <button type="button" data-sticker="★" title="Add star">★</button>
+                  <button type="button" data-sticker="✦" title="Add sparkle">✦</button>
+                  <button type="button" data-sticker="●" title="Add circle">●</button>
+                  <button type="button" data-sticker="➜" title="Add arrow">➜</button>
+                  <button id="clearStickersButton" type="button">Clear</button>
+                </div>
+              </section>
+
+              <div class="status" id="editorStatus">Ready. Select a thumbnail to edit an individual photo.</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADSTERRA MID-PAGE BANNER START -->
+    <!-- PASTE YOUR ADSTERRA MID-PAGE BANNER CODE INSIDE THIS CONTAINER -->
+    <div class="container ad-placement" id="adMidPage">
+      <small>Advertisement</small>
+    </div>
+    <!-- ADSTERRA MID-PAGE BANNER END -->
+
+    <section class="section alt" id="templates">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Ready-made styles</span>
+          <h2>Collage Templates for Every Story</h2>
+          <p>Apply coordinated layout, background, border and spacing settings while keeping your photographs.</p>
+        </div>
+
+        <div class="templates">
+          <article class="template">
+            <div class="template-preview template-minimal">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="template-info">
+              <b>Minimal Lavender</b>
+              <button type="button" data-template="minimal">Apply</button>
+            </div>
+          </article>
+
+          <article class="template">
+            <div class="template-preview template-birthday">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="template-info">
+              <b>Birthday Glow</b>
+              <button type="button" data-template="birthday">Apply</button>
+            </div>
+          </article>
+
+          <article class="template">
+            <div class="template-preview template-travel">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="template-info">
+              <b>Ocean Travel</b>
+              <button type="button" data-template="travel">Apply</button>
+            </div>
+          </article>
+
+          <article class="template">
+            <div class="template-preview template-modern">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="template-info">
+              <b>Modern Magazine</b>
+              <button type="button" data-template="modern">Apply</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADSTERRA TEMPLATE BANNER START -->
+    <!-- PASTE YOUR ADSTERRA TEMPLATE-GALLERY BANNER CODE INSIDE THIS CONTAINER -->
+    <div class="container ad-placement" id="adTemplates">
+      <small>Advertisement</small>
+    </div>
+    <!-- ADSTERRA TEMPLATE BANNER END -->
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Simple workflow</span>
+          <h2>How It Works</h2>
+        </div>
+
+        <div class="cards steps">
+          <article class="card">
+            <h3>Upload Your Photos</h3>
+            <p>Choose multiple images from your device or drag them directly into the editor.</p>
+          </article>
+
+          <article class="card">
+            <h3>Customize Your Collage</h3>
+            <p>Explore layouts, adjust spacing, change backgrounds and personalize the design.</p>
+          </article>
+
+          <article class="card">
+            <h3>Download Your Creation</h3>
+            <p>Export the finished artwork as a high-quality PNG or JPEG image.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Everything you need</span>
+          <h2>A Fast, Private Collage Creator</h2>
+        </div>
+
+        <div class="cards">
+          <article class="card"><div class="card-icon">＋</div><h3>Multiple Photo Uploads</h3><p>Add several JPG, PNG, WebP or GIF images in one action.</p></article>
+          <article class="card"><div class="card-icon">▦</div><h3>Beautiful Layouts</h3><p>Use grids, splits, strips and featured-photo compositions.</p></article>
+          <article class="card"><div class="card-icon">◐</div><h3>Custom Backgrounds</h3><p>Choose solid colors, gradients or transparent PNG backgrounds.</p></article>
+          <article class="card"><div class="card-icon">↔</div><h3>Adjustable Spacing</h3><p>Control the space between photographs from zero to 40 pixels.</p></article>
+          <article class="card"><div class="card-icon">◉</div><h3>Image Filters</h3><p>Apply grayscale, sepia, brightness, contrast and color effects.</p></article>
+          <article class="card"><div class="card-icon">T</div><h3>Text and Decorations</h3><p>Add a message, title, hearts, stars, arrows and sparkles.</p></article>
+          <article class="card"><div class="card-icon">⇩</div><h3>High-Resolution Export</h3><p>Render a fresh output canvas at up to 3000 pixels.</p></article>
+          <article class="card"><div class="card-icon">⌾</div><h3>Private Editing</h3><p>Photographs are decoded and rendered locally by the browser.</p></article>
+          <article class="card"><div class="card-icon">▣</div><h3>Mobile-Friendly</h3><p>Create collages from desktop, tablet or modern mobile browsers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ideas">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Inspiration</span>
+          <h2>Popular Photo Collage Ideas</h2>
+        </div>
+
+        <div class="cards">
+          <article class="card"><h3>Family Photo Collage</h3><p>Bring everyday moments and family milestones together.</p><a class="idea-button" href="#editor" data-idea="minimal">Create now</a></article>
+          <article class="card"><h3>Birthday Photo Collage</h3><p>Celebrate a special day with bright colors and a message.</p><a class="idea-button" href="#editor" data-idea="birthday">Create now</a></article>
+          <article class="card"><h3>Wedding Photo Collage</h3><p>Combine portraits, details and favorite candid photographs.</p><a class="idea-button" href="#editor" data-idea="modern">Create now</a></article>
+          <article class="card"><h3>Travel Photo Collage</h3><p>Create a visual journal from landscapes, food and adventures.</p><a class="idea-button" href="#editor" data-idea="travel">Create now</a></article>
+          <article class="card"><h3>Instagram Collage</h3><p>Choose square, portrait or story proportions for social sharing.</p><a class="idea-button" href="#editor">Create now</a></article>
+          <article class="card"><h3>Graduation Collage</h3><p>Show the journey from the first day to graduation.</p><a class="idea-button" href="#editor" data-idea="minimal">Create now</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Questions</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Is this photo collage maker free?</summary>
+            <p>Yes. You can create and download photo collages for free using this browser-based editor.</p>
+          </details>
+
+          <details>
+            <summary>Do I need to create an account?</summary>
+            <p>No. You can use the collage maker directly in your browser without registering.</p>
+          </details>
+
+          <details>
+            <summary>How many photos can I add?</summary>
+            <p>This implementation accepts up to 24 photographs. Practical performance depends on your device memory and browser.</p>
+          </details>
+
+          <details>
+            <summary>Can I download my collage?</summary>
+            <p>Yes. You can export your finished collage as a PNG or JPEG at several resolutions.</p>
+          </details>
+
+          <details>
+            <summary>Can I customize collage layouts?</summary>
+            <p>Yes. Choose different layouts and customize spacing, backgrounds, borders, corner radius, filters and more.</p>
+          </details>
+
+          <details>
+            <summary>Are my photos uploaded to a server?</summary>
+            <p>No. The editor processes photographs locally in your browser.</p>
+          </details>
+
+          <details>
+            <summary>Does the collage maker work on mobile?</summary>
+            <p>Yes. The interface adapts to modern desktop, tablet and mobile browsers.</p>
+          </details>
+
+          <details>
+            <summary>Can I use my collage on Instagram?</summary>
+            <p>Yes. Select a square, portrait or story ratio and export your design.</p>
+          </details>
+
+          <details>
+            <summary>Can I add text to my collage?</summary>
+            <p>Yes. Enter text and customize its font, size, color, position, weight, style and shadow.</p>
+          </details>
+
+          <details>
+            <summary>Which image formats are supported?</summary>
+            <p>JPG, JPEG, PNG, WebP and GIF are accepted. Animated GIF files are used as static images.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="container seo-copy">
+        <h2>Free Online Photo Collage Maker</h2>
+        <p>CollageCraft is an online photo collage maker for quick photo grids, social media compositions, family collections, birthday designs and travel memories. Add your pictures, choose a layout and see each customization in the live canvas.</p>
+
+        <h3>Create photo grids without installing software</h3>
+        <p>The picture collage maker runs directly in a compatible browser. It uses the Canvas API to crop and compose images while preserving their proportions. The final artwork is rendered separately at the resolution selected during export.</p>
+
+        <h3>Private, flexible photo collage editing</h3>
+        <p>Your source photographs remain on your device during normal editing. Third-party advertising code added by the site owner may operate under the advertising provider's separate privacy and cookie policies.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- ADSTERRA FOOTER BANNER START -->
+  <!-- PASTE YOUR ADSTERRA FOOTER BANNER CODE INSIDE THIS CONTAINER -->
+  <div class="container ad-placement" id="adFooter">
+    <small>Advertisement</small>
+  </div>
+  <!-- ADSTERRA FOOTER BANNER END -->
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            CollageCraft
+          </div>
+          <p>Create, Customize &amp; Celebrate Your Memories.</p>
+        </div>
+
+        <div class="footer-links">
+          <strong>Explore</strong>
+          <a href="#home">Home</a>
+          <a href="#editor">Create Collage</a>
+          <a href="#templates">Templates</a>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="footer-links">
+          <strong>Information</strong>
+          <a href="#privacy-statement">Privacy Statement</a>
+          <a href="#" data-placeholder="Terms of Use">Terms of Use</a>
+          <a href="#" data-placeholder="Contact Us">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="copyright">© <span id="currentYear"></span> CollageCraft. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="modal hidden" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-card">
+      <h2 id="exportTitle">Download Your Collage</h2>
+
+      <div class="control">
+        <label for="exportFormat">Format</label>
+        <select id="exportFormat">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="exportSize">Longest edge</label>
+        <select id="exportSize">
+          <option value="800">800px · Standard</option>
+          <option value="1200" selected>1200px · High</option>
+          <option value="2000">2000px · Maximum</option>
+          <option value="3000">3000px · Maximum</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="jpegQuality">JPEG quality <output id="qualityOutput">92%</output></label>
+        <input id="jpegQuality" type="range" min="60" max="100" value="92">
+      </div>
+
+      <p class="privacy-note">Transparent backgrounds are preserved only when exporting PNG.</p>
+
+      <div class="modal-actions">
+        <button class="secondary" id="closeExportButton" type="button">Cancel</button>
+        <button class="primary" id="exportButton" type="button">Download Image</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /*
+      AD CONFIGURATION
+      1. Set ADS_ENABLED to true after inserting genuine Adsterra code.
+      2. Paste each supplied unit into its matching marked HTML container.
+      3. Preserve Adsterra scripts, attributes, keys and publisher IDs exactly.
+      4. Do not reuse an initialization script unless Adsterra documents that use.
+    */
+    const ADS_ENABLED = false;
+
+    const MAX_PHOTOS = 24;
+    const MAX_FILE_SIZE = 30 * 1024 * 1024;
+    const PREVIEW_EDGE = 900;
+    const HISTORY_LIMIT = 30;
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+    const canvas = $("#collageCanvas");
+    const previewContext = canvas.getContext("2d");
+    const fileInput = $("#fileInput");
+    const photoList = $("#photoList");
+    const emptyState = $("#emptyState");
+    const toast = $("#toast");
+
+    let photos = [];
+    let selectedPhotoId = null;
+    let history = [];
+    let historyIndex = -1;
+    let isRestoring = false;
+    let renderFrame = 0;
+
+    const defaultSettings = {
+      layout:"grid",
+      ratio:1,
+      customWidth:1200,
+      customHeight:1200,
+      spacing:8,
+      radius:8,
+      borderWidth:0,
+      borderColor:"#ffffff",
+      backgroundMode:"solid",
+      backgroundColor:"#ffffff",
+      backgroundColorTwo:"#a78bfa",
+      text:"",
+      font:"Inter, sans-serif",
+      textSize:42,
+      textColor:"#ffffff",
+      textPosition:"bottom",
+      textBold:false,
+      textItalic:false,
+      textShadow:true,
+      stickers:[]
+    };
+
+    let settings = structuredCloneSafe(defaultSettings);
+
+    const templates = {
+      minimal:{
+        layout:"grid",
+        ratio:1,
+        spacing:12,
+        radius:13,
+        backgroundMode:"solid",
+        backgroundColor:"#eeeaff",
+        borderWidth:3,
+        borderColor:"#ffffff"
+      },
+      birthday:{
+        layout:"featured",
+        ratio:1,
+        spacing:9,
+        radius:18,
+        backgroundMode:"gradient",
+        backgroundColor:"#ffb783",
+        backgroundColorTwo:"#f472b6",
+        borderWidth:4,
+        borderColor:"#ffffff"
+      },
+      travel:{
+        layout:"strips",
+        ratio:1.5,
+        spacing:7,
+        radius:5,
+        backgroundMode:"gradient",
+        backgroundColor:"#71c7ce",
+        backgroundColorTwo:"#6652b8",
+        borderWidth:0
+      },
+      modern:{
+        layout:"magazine",
+        ratio:.8,
+        spacing:5,
+        radius:0,
+        backgroundMode:"solid",
+        backgroundColor:"#23243a",
+        borderWidth:2,
+        borderColor:"#ffffff"
+      }
+    };
+
+    function structuredCloneSafe(value) {
+      return typeof structuredClone === "function"
+        ? structuredClone(value)
+        : JSON.parse(JSON.stringify(value));
+    }
+
+    function createId() {
+      return crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function notify(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(notify.timer);
+      notify.timer = setTimeout(() => toast.classList.remove("show"), 2700);
+    }
+
+    function clonePhotoForHistory(photo) {
+      return {
+        id:photo.id,
+        name:photo.name,
+        image:photo.image,
+        url:photo.url,
+        rotation:photo.rotation,
+        flipX:photo.flipX,
+        flipY:photo.flipY,
+        filter:photo.filter,
+        fit:photo.fit
+      };
+    }
+
+    function captureState() {
+      return {
+        settings:structuredCloneSafe(settings),
+        photos:photos.map(clonePhotoForHistory),
+        selectedPhotoId
+      };
+    }
+
+    function statesEquivalent(first, second) {
+      if (!first || !second) return false;
+
+      const simplify = state => ({
+        settings:state.settings,
+        selectedPhotoId:state.selectedPhotoId,
+        photos:state.photos.map(photo => ({
+          id:photo.id,
+          name:photo.name,
+          rotation:photo.rotation,
+          flipX:photo.flipX,
+          flipY:photo.flipY,
+          filter:photo.filter,
+          fit:photo.fit
+        }))
+      });
+
+      return JSON.stringify(simplify(first)) === JSON.stringify(simplify(second));
+    }
+
+    function commitHistory() {
+      if (isRestoring) return;
+
+      const state = captureState();
+      const current = history[historyIndex];
+
+      if (statesEquivalent(current,state)) return;
+
+      history = history.slice(0,historyIndex + 1);
+      history.push(state);
+
+      if (history.length > HISTORY_LIMIT) {
+        history.shift();
+      }
+
+      historyIndex = history.length - 1;
+      updateHistoryButtons();
+    }
+
+    function restoreState(state) {
+      if (!state) return;
+
+      isRestoring = true;
+      settings = structuredCloneSafe(state.settings);
+      photos = state.photos.map(clonePhotoForHistory);
+      selectedPhotoId = state.selectedPhotoId;
+      isRestoring = false;
+
+      syncControls();
+      renderPhotoList();
+      scheduleRender();
+      updateHistoryButtons();
+    }
+
+    function undo() {
+      if (historyIndex <= 0) return;
+      historyIndex -= 1;
+      restoreState(history[historyIndex]);
+    }
+
+    function redo() {
+      if (historyIndex >= history.length - 1) return;
+      historyIndex += 1;
+      restoreState(history[historyIndex]);
+    }
+
+    function updateHistoryButtons() {
+      $("#undoButton").disabled = historyIndex <= 0;
+      $("#redoButton").disabled = historyIndex >= history.length - 1;
+    }
+
+    function getSelectedPhoto() {
+      return photos.find(photo => photo.id === selectedPhotoId) || null;
+    }
+
+    function getRatio() {
+      if (settings.ratio === "custom") {
+        return Math.max(1,settings.customWidth) / Math.max(1,settings.customHeight);
+      }
+      return Number(settings.ratio);
+    }
+
+    function getDimensions(longestEdge = PREVIEW_EDGE) {
+      const ratio = getRatio();
+
+      return ratio >= 1
+        ? {
+            width:longestEdge,
+            height:Math.max(1,Math.round(longestEdge / ratio))
+          }
+        : {
+            width:Math.max(1,Math.round(longestEdge * ratio)),
+            height:longestEdge
+          };
+    }
+
+    function getSlots(count, layout, width, height) {
+      if (!count) return [];
+
+      const slots = [];
+
+      if (layout === "horizontal") {
+        for (let index = 0; index < count; index += 1) {
+          slots.push({x:index / count,y:0,w:1 / count,h:1});
+        }
+        return slots;
+      }
+
+      if (layout === "vertical") {
+        for (let index = 0; index < count; index += 1) {
+          slots.push({x:0,y:index / count,w:1,h:1 / count});
+        }
+        return slots;
+      }
+
+      if (layout === "strips") {
+        const columns = Math.min(count,4);
+        const rows = Math.ceil(count / columns);
+
+        for (let index = 0; index < count; index += 1) {
+          const row = Math.floor(index / columns);
+          const column = index % columns;
+          slots.push({
+            x:column / columns,
+            y:row / rows,
+            w:1 / columns,
+            h:1 / rows
+          });
+        }
+        return slots;
+      }
+
+      if (layout === "featured" && count > 1) {
+        slots.push({x:0,y:0,w:.64,h:1});
+        const remainder = count - 1;
+
+        for (let index = 0; index < remainder; index += 1) {
+          slots.push({
+            x:.64,
+            y:index / remainder,
+            w:.36,
+            h:1 / remainder
+          });
+        }
+        return slots;
+      }
+
+      if (layout === "magazine" && count > 1) {
+        slots.push({x:0,y:0,w:1,h:.58});
+        const remainder = count - 1;
+
+        for (let index = 0; index < remainder; index += 1) {
+          slots.push({
+            x:index / remainder,
+            y:.58,
+            w:1 / remainder,
+            h:.42
+          });
+        }
+        return slots;
+      }
+
+      const columns = Math.max(1,Math.ceil(Math.sqrt(count * width / height)));
+      const rows = Math.ceil(count / columns);
+
+      for (let index = 0; index < count; index += 1) {
+        const row = Math.floor(index / columns);
+        const column = index % columns;
+
+        slots.push({
+          x:column / columns,
+          y:row / rows,
+          w:1 / columns,
+          h:1 / rows
+        });
+      }
+
+      return slots;
+    }
+
+    function createRoundedPath(context,x,y,width,height,radius) {
+      const safeRadius = Math.max(0,Math.min(radius,width / 2,height / 2));
+
+      context.beginPath();
+      context.moveTo(x + safeRadius,y);
+      context.arcTo(x + width,y,x + width,y + height,safeRadius);
+      context.arcTo(x + width,y + height,x,y + height,safeRadius);
+      context.arcTo(x,y + height,x,y,safeRadius);
+      context.arcTo(x,y,x + width,y,safeRadius);
+      context.closePath();
+    }
+
+    function drawBackground(context,width,height,forceOpaque = false) {
+      if (settings.backgroundMode === "transparent" && !forceOpaque) {
+        context.clearRect(0,0,width,height);
+        return;
+      }
+
+      if (settings.backgroundMode === "gradient") {
+        const gradient = context.createLinearGradient(0,0,width,height);
+        gradient.addColorStop(0,settings.backgroundColor);
+        gradient.addColorStop(1,settings.backgroundColorTwo);
+        context.fillStyle = gradient;
+      } else {
+        context.fillStyle = settings.backgroundMode === "transparent"
+          ? "#ffffff"
+          : settings.backgroundColor;
+      }
+
+      context.fillRect(0,0,width,height);
+    }
+
+    function drawPhoto(context,photo,slot,width,height,scale) {
+      const gap = settings.spacing * scale;
+      const x = slot.x * width + gap / 2;
+      const y = slot.y * height + gap / 2;
+      const slotWidth = slot.w * width - gap;
+      const slotHeight = slot.h * height - gap;
+
+      if (slotWidth <= 0 || slotHeight <= 0) return;
+
+      context.save();
+      createRoundedPath(
+        context,
+        x,
+        y,
+        slotWidth,
+        slotHeight,
+        settings.radius * scale
+      );
+      context.clip();
+
+      const image = photo.image;
+      const quarterTurn = Math.abs(Math.round(photo.rotation / 90)) % 2 === 1;
+      const rotatedWidth = quarterTurn ? image.height : image.width;
+      const rotatedHeight = quarterTurn ? image.width : image.height;
+
+      const factor = photo.fit === "contain"
+        ? Math.min(slotWidth / rotatedWidth,slotHeight / rotatedHeight)
+        : Math.max(slotWidth / rotatedWidth,slotHeight / rotatedHeight);
+
+      const drawWidth = image.width * factor;
+      const drawHeight = image.height * factor;
+
+      if (photo.fit === "contain") {
+        context.fillStyle = settings.backgroundMode === "transparent"
+          ? "rgba(0,0,0,0)"
+          : settings.backgroundColor;
+        context.fillRect(x,y,slotWidth,slotHeight);
+      }
+
+      context.translate(x + slotWidth / 2,y + slotHeight / 2);
+      context.rotate(photo.rotation * Math.PI / 180);
+      context.scale(photo.flipX ? -1 : 1,photo.flipY ? -1 : 1);
+      context.filter = photo.filter || "none";
+      context.drawImage(
+        image,
+        -drawWidth / 2,
+        -drawHeight / 2,
+        drawWidth,
+        drawHeight
+      );
+      context.restore();
+
+      if (settings.borderWidth > 0) {
+        context.save();
+        createRoundedPath(
+          context,
+          x,
+          y,
+          slotWidth,
+          slotHeight,
+          settings.radius * scale
+        );
+        context.strokeStyle = settings.borderColor;
+        context.lineWidth = settings.borderWidth * scale * 2;
+        context.stroke();
+        context.restore();
+      }
+    }
+
+    function wrapText(context,text,maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let currentLine = "";
+
+      words.forEach(word => {
+        const candidate = currentLine ? `${currentLine} ${word}` : word;
+
+        if (context.measureText(candidate).width > maxWidth && currentLine) {
+          lines.push(currentLine);
+          currentLine = word;
+        } else {
+          currentLine = candidate;
+        }
+      });
+
+      if (currentLine) lines.push(currentLine);
+      return lines.slice(0,4);
+    }
+
+    function drawOverlays(context,width,height,scale) {
+      if (settings.text.trim()) {
+        context.save();
+
+        context.font = [
+          settings.textItalic ? "italic" : "",
+          settings.textBold ? "700" : "600",
+          `${settings.textSize * scale}px`,
+          settings.font
+        ].filter(Boolean).join(" ");
+
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillStyle = settings.textColor;
+
+        if (settings.textShadow) {
+          context.shadowColor = "rgba(0,0,0,.48)";
+          context.shadowBlur = 8 * scale;
+          context.shadowOffsetY = 2 * scale;
+        }
+
+        const lines = wrapText(context,settings.text.trim(),width * .86);
+        const lineHeight = settings.textSize * scale * 1.14;
+        const baseY = settings.textPosition === "top"
+          ? height * .12
+          : settings.textPosition === "center"
+            ? height * .5
+            : height * .86;
+
+        const firstY = baseY - ((lines.length - 1) * lineHeight) / 2;
+
+        lines.forEach((line,index) => {
+          context.fillText(line,width / 2,firstY + index * lineHeight);
+        });
+
+        context.restore();
+      }
+
+      settings.stickers.forEach((sticker,index) => {
+        context.save();
+        context.font = `${Math.max(34,settings.textSize) * scale}px serif`;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillStyle = settings.textColor;
+
+        const x = width * (.12 + (index % 5) * .19);
+        const y = height * (.12 + Math.floor(index / 5) * .16);
+
+        context.fillText(sticker,x,y);
+        context.restore();
+      });
+    }
+
+    function renderTo(context,width,height,format = "png") {
+      context.save();
+      context.setTransform(1,0,0,1,0,0);
+      context.clearRect(0,0,width,height);
+
+      drawBackground(context,width,height,format === "jpeg");
+
+      const scale = Math.max(width,height) / PREVIEW_EDGE;
+      const slots = getSlots(photos.length,settings.layout,width,height);
+
+      photos.forEach((photo,index) => {
+        drawPhoto(context,photo,slots[index],width,height,scale);
+      });
+
+      drawOverlays(context,width,height,scale);
+      context.restore();
+    }
+
+    function scheduleRender() {
+      cancelAnimationFrame(renderFrame);
+
+      renderFrame = requestAnimationFrame(() => {
+        const dimensions = getDimensions(PREVIEW_EDGE);
+        canvas.width = dimensions.width;
+        canvas.height = dimensions.height;
+
+        renderTo(previewContext,canvas.width,canvas.height);
+        emptyState.classList.toggle("hidden",photos.length > 0);
+      });
+    }
+
+    async function decodeFile(file) {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.decoding = "async";
+      image.src = url;
+
+      try {
+        if (image.decode) {
+          await image.decode();
+        } else {
+          await new Promise((resolve,reject) => {
+            image.onload = resolve;
+            image.onerror = reject;
+          });
+        }
+
+        return {
+          id:createId(),
+          name:file.name,
+          image,
+          url,
+          rotation:0,
+          flipX:false,
+          flipY:false,
+          filter:"none",
+          fit:"cover"
+        };
+      } catch (error) {
+        URL.revokeObjectURL(url);
+        throw error;
+      }
+    }
+
+    async function addFiles(fileCollection) {
+      const files = [...fileCollection];
+      const validTypes = /^image\/(jpeg|png|webp|gif)$/;
+
+      const accepted = files.filter(file =>
+        validTypes.test(file.type) && file.size <= MAX_FILE_SIZE
+      );
+
+      if (!accepted.length) {
+        notify("Choose JPG, PNG, WebP or GIF images under 30 MB each.");
+        return;
+      }
+
+      const availableSlots = MAX_PHOTOS - photos.length;
+      const selectedFiles = accepted.slice(0,availableSlots);
+
+      if (!selectedFiles.length) {
+        notify(`The ${MAX_PHOTOS}-photo limit has been reached.`);
+        return;
+      }
+
+      if (accepted.length > availableSlots) {
+        notify(`Only the first ${availableSlots} additional photos were added.`);
+      }
+
+      $("#editorStatus").textContent = "Processing photos…";
+
+      for (const file of selectedFiles) {
+        try {
+          const photo = await decodeFile(file);
+          photos.push(photo);
+
+          if (!selectedPhotoId) {
+            selectedPhotoId = photo.id;
+          }
+        } catch (error) {
+          notify(`Could not read ${file.name}.`);
+        }
+      }
+
+      $("#editorStatus").textContent = "Ready. Select a thumbnail to edit an individual photo.";
+      renderPhotoList();
+      commitHistory();
+      scheduleRender();
+    }
+
+    function removePhoto(photoId) {
+      const index = photos.findIndex(photo => photo.id === photoId);
+      if (index < 0) return;
+
+      photos.splice(index,1);
+
+      if (selectedPhotoId === photoId) {
+        selectedPhotoId = photos[Math.min(index,photos.length - 1)]?.id || null;
+      }
+
+      renderPhotoList();
+      commitHistory();
+      scheduleRender();
+    }
+
+    function reorderPhotos(fromIndex,toIndex) {
+      if (
+        Number.isNaN(fromIndex) ||
+        fromIndex === toIndex ||
+        fromIndex < 0 ||
+        fromIndex >= photos.length
+      ) return;
+
+      const [movedPhoto] = photos.splice(fromIndex,1);
+      photos.splice(toIndex,0,movedPhoto);
+      selectedPhotoId = movedPhoto.id;
+
+      renderPhotoList();
+      commitHistory();
+      scheduleRender();
+    }
+
+    function renderPhotoList() {
+      photoList.replaceChildren();
+
+      $("#photoCount").textContent =
+        `${photos.length} photo${photos.length === 1 ? "" : "s"}`;
+
+      photos.forEach((photo,index) => {
+        const item = document.createElement("div");
+        item.className = `photo-item${photo.id === selectedPhotoId ? " active" : ""}`;
+        item.draggable = true;
+        item.dataset.index = String(index);
+        item.tabIndex = 0;
+
+        const image = document.createElement("img");
+        image.src = photo.url;
+        image.alt = "";
+
+        const name = document.createElement("span");
+        name.className = "photo-name";
+        name.textContent = photo.name;
+        name.title = photo.name;
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "photo-remove";
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label",`Remove ${photo.name}`);
+
+        removeButton.addEventListener("click",event => {
+          event.stopPropagation();
+          removePhoto(photo.id);
+        });
+
+        const selectPhoto = () => {
+          selectedPhotoId = photo.id;
+          renderPhotoList();
+          syncSelectedPhotoControls();
+        };
+
+        item.addEventListener("click",selectPhoto);
+        item.addEventListener("keydown",event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectPhoto();
+          }
+        });
+
+        item.addEventListener("dragstart",event => {
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain",String(index));
+        });
+
+        item.addEventListener("dragover",event => {
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "move";
+        });
+
+        item.addEventListener("drop",event => {
+          event.preventDefault();
+          const fromIndex = Number(event.dataTransfer.getData("text/plain"));
+          reorderPhotos(fromIndex,index);
+        });
+
+        item.append(image,name,removeButton);
+        photoList.append(item);
+      });
+
+      syncSelectedPhotoControls();
+    }
+
+    function syncSelectedPhotoControls() {
+      const photo = getSelectedPhoto();
+      $("#filterSelect").value = photo?.filter || "none";
+      $("#fitSelect").value = photo?.fit || "cover";
+    }
+
+    function syncControls() {
+      $("#ratioSelect").value = String(settings.ratio);
+      $("#customWidth").value = settings.customWidth;
+      $("#customHeight").value = settings.customHeight;
+      $("#customRatioControls").classList.toggle("hidden",settings.ratio !== "custom");
+
+      $("#spacingRange").value = settings.spacing;
+      $("#radiusRange").value = settings.radius;
+      $("#borderRange").value = settings.borderWidth;
+      $("#borderColor").value = settings.borderColor;
+      $("#backgroundMode").value = settings.backgroundMode;
+      $("#backgroundColor").value = settings.backgroundColor;
+      $("#backgroundColorTwo").value = settings.backgroundColorTwo;
+      $("#textInput").value = settings.text;
+      $("#fontSelect").value = settings.font;
+      $("#textSizeRange").value = settings.textSize;
+      $("#textColor").value = settings.textColor;
+      $("#textPosition").value = settings.textPosition;
+
+      $("#spacingOutput").textContent = `${settings.spacing}px`;
+      $("#radiusOutput").textContent = `${settings.radius}px`;
+      $("#borderOutput").textContent = `${settings.borderWidth}px`;
+      $("#textSizeOutput").textContent = `${settings.textSize}px`;
+
+      $$(".layout-option").forEach(button => {
+        button.classList.toggle("active",button.dataset.layout === settings.layout);
+      });
+
+      $("#boldButton").classList.toggle("active",settings.textBold);
+      $("#italicButton").classList.toggle("active",settings.textItalic);
+      $("#shadowButton").classList.toggle("active",settings.textShadow);
+
+      syncSelectedPhotoControls();
+    }
+
+    function bindSetting(selector,key,transform = value => value,eventName = "input") {
+      const element = $(selector);
+
+      element.addEventListener(eventName,event => {
+        settings[key] = transform(event.target.value);
+        syncControls();
+        scheduleRender();
+      });
+
+      if (eventName === "input") {
+        element.addEventListener("change",commitHistory);
+      } else {
+        element.addEventListener(eventName,commitHistory);
+      }
+    }
+
+    function editSelectedPhoto(callback) {
+      const photo = getSelectedPhoto();
+
+      if (!photo) {
+        notify("Select a photo first.");
+        return;
+      }
+
+      callback(photo);
+      commitHistory();
+      scheduleRender();
+      syncSelectedPhotoControls();
+    }
+
+    function applyTemplate(templateName) {
+      const template = templates[templateName];
+      if (!template) return;
+
+      Object.assign(settings,template);
+      syncControls();
+      commitHistory();
+      scheduleRender();
+      notify("Template applied.");
+    }
+
+    async function exportCollage() {
+      if (!photos.length) {
+        notify("Add at least one photo before downloading.");
+        return;
+      }
+
+      const format = $("#exportFormat").value;
+      const longestEdge = Number($("#exportSize").value);
+      const quality = Number($("#jpegQuality").value) / 100;
+      const dimensions = getDimensions(longestEdge);
+      const pixelCount = dimensions.width * dimensions.height;
+
+      if (pixelCount > 18000000) {
+        notify("The selected canvas is too large for this browser.");
+        return;
+      }
+
+      const exportButton = $("#exportButton");
+      exportButton.disabled = true;
+      exportButton.textContent = "Rendering…";
+
+      try {
+        const outputCanvas = document.createElement("canvas");
+        outputCanvas.width = dimensions.width;
+        outputCanvas.height = dimensions.height;
+
+        const outputContext = outputCanvas.getContext("2d");
+
+        if (!outputContext) {
+          throw new Error("Canvas context unavailable");
+        }
+
+        renderTo(
+          outputContext,
+          outputCanvas.width,
+          outputCanvas.height,
+          format
+        );
+
+        const blob = await new Promise((resolve,reject) => {
+          outputCanvas.toBlob(
+            result => result
+              ? resolve(result)
+              : reject(new Error("Export failed")),
+            format === "png" ? "image/png" : "image/jpeg",
+            quality
+          );
+        });
+
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = objectUrl;
+        link.download = `my-photo-collage.${format === "jpeg" ? "jpg" : "png"}`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(objectUrl),1500);
+        $("#exportModal").classList.add("hidden");
+        notify("Your collage was downloaded.");
+      } catch (error) {
+        console.error(error);
+        notify("Export failed. Try a lower output resolution.");
+      } finally {
+        exportButton.disabled = false;
+        exportButton.textContent = "Download Image";
+      }
+    }
+
+    function resetDesign() {
+      if (!confirm("Reset design settings while keeping uploaded photos?")) return;
+
+      settings = structuredCloneSafe(defaultSettings);
+
+      photos = photos.map(photo => ({
+        ...photo,
+        rotation:0,
+        flipX:false,
+        flipY:false,
+        filter:"none",
+        fit:"cover"
+      }));
+
+      syncControls();
+      commitHistory();
+      scheduleRender();
+      notify("Design settings were reset.");
+    }
+
+    function startOver() {
+      if (!photos.length && statesEquivalent(history[historyIndex],captureState())) return;
+      if (!confirm("Clear all photos and reset the entire collage?")) return;
+
+      photos = [];
+      selectedPhotoId = null;
+      settings = structuredCloneSafe(defaultSettings);
+
+      renderPhotoList();
+      syncControls();
+      commitHistory();
+      scheduleRender();
+      notify("The collage was cleared.");
+    }
+
+    /* Upload */
+    $("#browseButton").addEventListener("click",event => {
+      event.stopPropagation();
+      fileInput.click();
+    });
+
+    $("#dropZone").addEventListener("click",() => fileInput.click());
+
+    $("#dropZone").addEventListener("keydown",event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener("change",() => {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    });
+
+    ["dragenter","dragover"].forEach(eventName => {
+      $("#dropZone").addEventListener(eventName,event => {
+        event.preventDefault();
+        $("#dropZone").classList.add("dragging");
+      });
+    });
+
+    ["dragleave","drop"].forEach(eventName => {
+      $("#dropZone").addEventListener(eventName,event => {
+        event.preventDefault();
+        $("#dropZone").classList.remove("dragging");
+      });
+    });
+
+    $("#dropZone").addEventListener("drop",event => {
+      addFiles(event.dataTransfer.files);
+    });
+
+    $("#clearPhotosButton").addEventListener("click",() => {
+      if (!photos.length) return;
+      if (!confirm("Remove all uploaded photos?")) return;
+
+      photos = [];
+      selectedPhotoId = null;
+      renderPhotoList();
+      commitHistory();
+      scheduleRender();
+    });
+
+    /* Layouts */
+    $$(".layout-option").forEach(button => {
+      button.addEventListener("click",() => {
+        settings.layout = button.dataset.layout;
+        syncControls();
+        commitHistory();
+        scheduleRender();
+      });
+    });
+
+    $$("[data-layout-filter]").forEach(button => {
+      button.addEventListener("click",() => {
+        $$("[data-layout-filter]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        const category = button.dataset.layoutFilter;
+
+        $$(".layout-option").forEach(layoutButton => {
+          const visible =
+            category === "all" ||
+            layoutButton.dataset.category === category;
+
+          layoutButton.classList.toggle("hidden",!visible);
+        });
+      });
+    });
+
+    /* General controls */
+    $("#ratioSelect").addEventListener("change",event => {
+      settings.ratio = event.target.value === "custom"
+        ? "custom"
+        : Number(event.target.value);
+
+      syncControls();
+      commitHistory();
+      scheduleRender();
+    });
+
+    bindSetting("#customWidth","customWidth",Number);
+    bindSetting("#customHeight","customHeight",Number);
+    bindSetting("#spacingRange","spacing",Number);
+    bindSetting("#radiusRange","radius",Number);
+    bindSetting("#borderRange","borderWidth",Number);
+    bindSetting("#borderColor","borderColor");
+    bindSetting("#backgroundMode","backgroundMode",value => value,"change");
+    bindSetting("#backgroundColor","backgroundColor");
+    bindSetting("#backgroundColorTwo","backgroundColorTwo");
+    bindSetting("#textInput","text");
+    bindSetting("#fontSelect","font",value => value,"change");
+    bindSetting("#textSizeRange","textSize",Number);
+    bindSetting("#textColor","textColor");
+    bindSetting("#textPosition","textPosition",value => value,"change");
+
+    $$("[data-background]").forEach(button => {
+      button.addEventListener("click",() => {
+        settings.backgroundMode = "solid";
+        settings.backgroundColor = button.dataset.background;
+        syncControls();
+        commitHistory();
+        scheduleRender();
+      });
+    });
+
+    /* Selected image controls */
+    $("#filterSelect").addEventListener("change",event => {
+      editSelectedPhoto(photo => {
+        photo.filter = event.target.value;
+      });
+    });
+
+    $("#fitSelect").addEventListener("change",event => {
+      editSelectedPhoto(photo => {
+        photo.fit = event.target.value;
+      });
+    });
+
+    $("#rotateLeftButton").addEventListener("click",() => {
+      editSelectedPhoto(photo => {
+        photo.rotation = (photo.rotation - 90) % 360;
+      });
+    });
+
+    $("#rotateRightButton").addEventListener("click",() => {
+      editSelectedPhoto(photo => {
+        photo.rotation = (photo.rotation + 90) % 360;
+      });
+    });
+
+    $("#flipHorizontalButton").addEventListener("click",() => {
+      editSelectedPhoto(photo => {
+        photo.flipX = !photo.flipX;
+      });
+    });
+
+    $("#flipVerticalButton").addEventListener("click",() => {
+      editSelectedPhoto(photo => {
+        photo.flipY = !photo.flipY;
+      });
+    });
+
+    /* Text and decorations */
+    $("#boldButton").addEventListener("click",() => {
+      settings.textBold = !settings.textBold;
+      syncControls();
+      commitHistory();
+      scheduleRender();
+    });
+
+    $("#italicButton").addEventListener("click",() => {
+      settings.textItalic = !settings.textItalic;
+      syncControls();
+      commitHistory();
+      scheduleRender();
+    });
+
+    $("#shadowButton").addEventListener("click",() => {
+      settings.textShadow = !settings.textShadow;
+      syncControls();
+      commitHistory();
+      scheduleRender();
+    });
+
+    $("#removeTextButton").addEventListener("click",() => {
+      settings.text = "";
+      syncControls();
+      commitHistory();
+      scheduleRender();
+    });
+
+    $$("[data-sticker]").forEach(button => {
+      button.addEventListener("click",() => {
+        settings.stickers.push(button.dataset.sticker);
+        commitHistory();
+        scheduleRender();
+      });
+    });
+
+    $("#clearStickersButton").addEventListener("click",() => {
+      settings.stickers = [];
+      commitHistory();
+      scheduleRender();
+    });
+
+    /* Templates and ideas */
+    $$("[data-template]").forEach(button => {
+      button.addEventListener("click",() => {
+        applyTemplate(button.dataset.template);
+        $("#editor").scrollIntoView({behavior:"smooth"});
+      });
+    });
+
+    $$("[data-idea]").forEach(link => {
+      link.addEventListener("click",() => {
+        applyTemplate(link.dataset.idea);
+      });
+    });
+
+    /* History and reset */
+    $("#undoButton").addEventListener("click",undo);
+    $("#redoButton").addEventListener("click",redo);
+    $("#resetButton").addEventListener("click",resetDesign);
+    $("#startOverButton").addEventListener("click",startOver);
+
+    /* Export */
+    $("#openExportButton").addEventListener("click",() => {
+      if (!photos.length) {
+        notify("Upload photos before downloading.");
+        return;
+      }
+
+      $("#exportModal").classList.remove("hidden");
+    });
+
+    $("#closeExportButton").addEventListener("click",() => {
+      $("#exportModal").classList.add("hidden");
+    });
+
+    $("#exportModal").addEventListener("click",event => {
+      if (event.target === event.currentTarget) {
+        event.currentTarget.classList.add("hidden");
+      }
+    });
+
+    document.addEventListener("keydown",event => {
+      if (event.key === "Escape") {
+        $("#exportModal").classList.add("hidden");
+      }
+
+      const modifier = event.ctrlKey || event.metaKey;
+
+      if (modifier && event.key.toLowerCase() === "z" && !event.shiftKey) {
+        event.preventDefault();
+        undo();
+      }
+
+      if (
+        modifier &&
+        (
+          event.key.toLowerCase() === "y" ||
+          (event.key.toLowerCase() === "z" && event.shiftKey)
+        )
+      ) {
+        event.preventDefault();
+        redo();
+      }
+    });
+
+    $("#jpegQuality").addEventListener("input",event => {
+      $("#qualityOutput").textContent = `${event.target.value}%`;
+    });
+
+    $("#exportButton").addEventListener("click",exportCollage);
+
+    /* Navigation */
+    $$("[data-scroll]").forEach(button => {
+      button.addEventListener("click",() => {
+        $(button.dataset.scroll).scrollIntoView({behavior:"smooth"});
+      });
+    });
+
+    $("#mobileMenu").addEventListener("click",() => {
+      const isOpen = $("#navLinks").classList.toggle("open");
+      $("#mobileMenu").setAttribute("aria-expanded",String(isOpen));
+    });
+
+    $$("#navLinks a").forEach(link => {
+      link.addEventListener("click",() => {
+        $("#navLinks").classList.remove("open");
+        $("#mobileMenu").setAttribute("aria-expanded","false");
+      });
+    });
+
+    $$("[data-placeholder]").forEach(link => {
+      link.addEventListener("click",event => {
+        event.preventDefault();
+        notify(`${link.dataset.placeholder} page has not been published yet.`);
+      });
+    });
+
+    window.addEventListener("beforeunload",event => {
+      if (!photos.length) return;
+      event.preventDefault();
+      event.returnValue = "";
+    });
+
+    /* Initialization */
+    if (ADS_ENABLED) {
+      $$(".ad-placement").forEach(container => {
+        container.style.display = "flex";
+      });
+    }
+
+    $("#currentYear").textContent = new Date().getFullYear();
+
+    syncControls();
+    renderPhotoList();
+    scheduleRender();
+    commitHistory();
+  })();
+  </script>
+</body>
+</html>
