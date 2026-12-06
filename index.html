@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Photo Collage Maker Online | Create Beautiful Collages</title>
+<meta name="description" content="Create beautiful photo collages online for free. Upload your pictures, choose from creative layouts, customize backgrounds, and download high-quality collages instantly.">
+<meta name="keywords" content="Photo Collage Maker, Free Photo Collage Maker, Online Photo Collage Maker, Make a Photo Collage Online, Create Photo Collages, Picture Collage Maker, Free Online Collage Creator, Photo Grid Maker, Instagram Collage Maker, Custom Photo Collage, Photo Collage Editor">
+<link rel="canonical" href="https://your-domain.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7357F5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CollageCraft">
+<meta property="og:title" content="Free Photo Collage Maker Online | Create Beautiful Collages">
+<meta property="og:description" content="Combine your favorite photos into beautiful collages. Dozens of layouts, custom backgrounds, high-quality downloads — free, fast and private.">
+<meta property="og:url" content="https://your-domain.com/">
+<meta property="og:image" content="https://your-domain.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Photo Collage Maker Online | Create Beautiful Collages">
+<meta name="twitter:description" content="Upload photos, pick a layout, customize everything and download a high-quality collage in seconds.">
+<meta name="twitter:image" content="https://your-domain.com/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237357F5'/%3E%3Crect x='6' y='6' width='8.5' height='8.5' rx='2' fill='%23fff'/%3E%3Crect x='17.5' y='6' width='8.5' height='8.5' rx='2' fill='%23A78BFA'/%3E%3Crect x='6' y='17.5' width='8.5' height='8.5' rx='2' fill='%23F472B6'/%3E%3Crect x='17.5' y='17.5' width='8.5' height='8.5' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CollageCraft — Photo Collage Maker",
+  "url": "https://your-domain.com/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern browser with HTML5 Canvas support",
+  "description": "Free online photo collage maker. Upload photos, choose a layout, customize spacing, backgrounds and filters, then download a high-quality PNG or JPEG collage.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": "Multiple photo upload, 37 collage layouts, custom backgrounds, image filters, text and stickers, high-resolution PNG and JPEG export"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Is this photo collage maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can create and download photo collages for free using the online editor."}},
+    {"@type":"Question","name":"Do I need to create an account?","acceptedAnswer":{"@type":"Answer","text":"No. You can use the collage maker directly in your browser without registering."}},
+    {"@type":"Question","name":"How many photos can I add?","acceptedAnswer":{"@type":"Answer","text":"You can add multiple photographs. The practical limit depends on your device memory and browser capabilities."}},
+    {"@type":"Question","name":"Can I download my collage?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can export your finished collage as a PNG or JPEG image."}},
+    {"@type":"Question","name":"Can I customize collage layouts?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can choose from different grid layouts and customize spacing, backgrounds, borders, and more."}},
+    {"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Image processing happens locally in your browser."}},
+    {"@type":"Question","name":"Does the collage maker work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The website is designed to work on desktop, tablet, and mobile browsers."}},
+    {"@type":"Question","name":"Can I use my collage on Instagram?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a suitable square, portrait, or story format and download your collage."}},
+    {"@type":"Question","name":"Can I add text to my collage?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the text tools to personalize your design."}},
+    {"@type":"Question","name":"Which image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"The editor supports common formats including JPG, JPEG, PNG, and WebP."}}
+  ]
+}
+</script>
+<style>
+/* ============ 1. GLOBAL VARIABLES & RESET ============ */
+:root{
+  --bg:#F8F9FC; --surface:#FFFFFF; --brand:#7357F5; --brand-2:#A78BFA; --accent:#F472B6;
+  --ink:#1E2030; --muted:#777B8C; --line:#E8E9F0; --ok:#16A36A; --warn:#F59E0B; --dark:#111318;
+  --r-xs:8px; --r-sm:12px; --r:16px; --r-lg:24px;
+  --sh-1:0 1px 2px rgba(30,32,48,.05), 0 6px 20px rgba(30,32,48,.05);
+  --sh-2:0 18px 50px rgba(30,32,48,.10);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --nav-h:66px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.028em;font-weight:800}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--brand);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:600;transition:top .18s var(--ease)}
+.skip-link:focus{top:0}
+::selection{background:rgba(115,87,245,.18)}
+
+/* ============ 2. TYPOGRAPHY / SECTION FURNITURE ============ */
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.eyebrow .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:11px;letter-spacing:.04em}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.section{padding:64px 0;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.section-head{max-width:720px;margin-bottom:34px}
+.section-head h2{font-size:clamp(1.75rem,3.1vw,2.6rem)}
+.section-head .lede{margin-top:14px;color:var(--muted);font-size:1.02rem}
+.grad-text{background:linear-gradient(105deg,var(--brand),var(--brand-2) 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ 3. BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.94rem;cursor:pointer;transition:transform .16s var(--ease),box-shadow .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease)}
+.btn:hover{border-color:#d6d3f6;box-shadow:var(--sh-1);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{border:none;background:linear-gradient(120deg,var(--brand),#8b6bf7 60%,var(--brand-2));color:#fff;box-shadow:0 8px 22px rgba(115,87,245,.28)}
+.btn-primary:hover{box-shadow:0 12px 28px rgba(115,87,45,.34);border:none}
+.btn-ghost{background:transparent}
+.btn-sm{min-height:36px;padding:0 12px;font-size:.85rem;border-radius:10px}
+.btn-block{width:100%}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary:hover{filter:brightness(1.04)}
+
+/* ============ 4. HEADER ============ */
+.site-header{position:sticky;top:0;z-index:120;background:rgba(248,249,252,.86);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.site-header.is-stuck{border-color:var(--line);background:rgba(255,255,255,.9)}
+.nav{display:flex;align-items:center;gap:22px;height:var(--nav-h)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:1.12rem}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;grid-template-columns:1fr 1fr;gap:2.5px;padding:5.5px;box-shadow:0 6px 14px rgba(115,87,245,.3)}
+.brand .mark i{background:#fff;border-radius:2.5px;display:block}
+.brand .mark i:nth-child(2){background:rgba(255,255,255,.65)}
+.brand .mark i:nth-child(3){background:var(--accent)}
+.nav-links{display:flex;gap:4px;margin-left:8px}
+.nav-links a{padding:8px 13px;border-radius:10px;font-size:.92rem;font-weight:600;color:var(--muted);transition:color .16s var(--ease),background .16s var(--ease)}
+.nav-links a:hover{color:var(--ink);background:rgba(115,87,245,.07)}
+.nav-links a.is-active{color:var(--brand);background:rgba(115,87,45,.1)}
+.nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);position:relative;border-radius:2px}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s var(--ease)}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:var(--surface);padding:10px 20px 18px}
+.mobile-menu.is-open{display:block}
+.mobile-menu a{display:block;padding:13px 8px;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile-menu a:last-of-type{border-bottom:none}
+
+/* ============ 5. AD SLOTS ============ */
+.ad-wrap{padding:18px 0 4px}
+.ad-slot{display:block;margin-inline:auto;width:min(1240px,100% - 40px);border:1px dashed var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.ad-label{display:flex;align-items:center;gap:8px;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a3a6b6;padding:7px 10px;border-bottom:1px solid var(--line);background:#fbfbfe}
+.ad-frame{min-height:0;padding:10px;display:flex;align-items:center;justify-content:center}
+.ad-slot.is-collapsed .ad-frame{display:none}
+.ad-slot.is-collapsed{border-style:solid;background:transparent}
+.ad-slot.is-collapsed .ad-label{border-bottom:none;background:transparent}
+.ad-inline{width:min(1240px,100% - 40px)}
+.ad-side .ad-frame{min-height:180px}
+.ad-side{width:100%}
+
+/* ============ 6. HERO ============ */
+.hero{position:relative;padding:52px 0 44px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:520px;background:radial-gradient(60% 100% at 18% 0%,rgba(115,87,245,.14),transparent 70%),radial-gradient(50% 90% at 85% 10%,rgba(244,114,182,.13),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.03fr .97fr;gap:48px;align-items:center}
+.hero-copy h1{font-size:clamp(2.35rem,5.1vw,4.15rem);letter-spacing:-.04em;line-height:1.03}
+.hero-copy .lede{margin-top:20px;font-size:clamp(1rem,1.35vw,1.12rem);color:var(--muted);max-width:36ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.trust li{display:flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.trust svg{width:15px;height:15px;color:var(--ok)}
+.hero-visual{position:relative}
+.hero-collage{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:9px;aspect-ratio:1/.92;transform:rotate(-2deg);filter:drop-shadow(0 26px 44px rgba(30,32,48,.16))}
+.hero-collage img{width:100%;height:100%;object-fit:cover;border-radius:14px;background:#eceaf9}
+.hero-collage img:nth-child(1){grid-area:1/1/4/4}
+.hero-collage img:nth-child(2){grid-area:1/4/3/7}
+.hero-collage img:nth-child(3){grid-area:3/4/5/7}
+.hero-collage img:nth-child(4){grid-area:4/1/7/4}
+.hero-collage img:nth-child(5){grid-area:5/4/7/7}
+.spec-card{position:absolute;left:-14px;bottom:-16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-2);padding:13px 16px;display:flex;gap:16px;transform:rotate(-2deg)}
+.spec-card div{display:flex;flex-direction:column;gap:3px}
+.spec-card dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.spec-card dd{margin:0;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ink)}
+.spec-card .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);align-self:center;box-shadow:0 0 0 4px rgba(22,163,106,.15)}
+
+/* ============ 7. EDITOR SHELL ============ */
+.editor-section{padding-top:34px}
+.editor-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden}
+.editor-topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fdfdff,#f8f8fe);flex-wrap:wrap}
+.tb-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tb-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--ink);transition:.16s var(--ease)}
+.tb-btn:hover:not(:disabled){border-color:#cfc9fb;color:var(--brand);box-shadow:var(--sh-1)}
+.tb-btn:disabled{opacity:.42;cursor:not-allowed}
+.tb-btn svg{width:16px;height:16px}
+.tb-status{margin-left:auto;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#f2f2f9;border:1px solid var(--line);padding:7px 12px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tb-btn.btn-primary{min-height:38px;padding:0 18px}
+.editor-tabs{display:none;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfbfe}
+.editor-tabs button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted)}
+.editor-tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(115,87,245,.28)}
+.editor-grid{display:grid;grid-template-columns:302px minmax(0,1fr) 344px;min-height:640px}
+.panel{padding:16px;max-height:78vh;overflow-y:auto;scrollbar-width:thin}
+.panel-left{border-right:1px solid var(--line);background:#fdfdff}
+.panel-right{border-left:1px solid var(--line);background:#fdfdff}
+.panel h3{font-size:.95rem;letter-spacing:-.01em}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel-title .count{font-family:var(--mono);font-size:11px;color:var(--muted);background:#f1f1f8;border-radius:6px;padding:3px 7px}
+.tool-group{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.group-label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block}
+
+/* dropzone */
+.dropzone{border:1.6px dashed #cfcbe6;border-radius:16px;background:linear-gradient(180deg,#fbfaff,#f6f5ff);padding:22px 14px;text-align:center;cursor:pointer;transition:.18s var(--ease)}
+.dropzone:hover,.dropzone.is-drag{border-color:var(--brand);background:linear-gradient(180deg,#f5f2ff,#efeaff);transform:translateY(-1px)}
+.dropzone .dz-icon{width:46px;height:46px;margin:0 auto 10px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;box-shadow:0 8px 18px rgba(115,87,245,.3)}
+.dropzone .dz-icon svg{width:22px;height:22px;color:#fff}
+.dropzone strong{display:block;font-size:.95rem}
+.dropzone span{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.dz-formats{margin-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#9c9fb0;text-transform:uppercase}
+.progress{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px;display:none}
+.progress.is-on{display:block}
+.progress i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--brand),var(--accent));animation:indet 1s infinite var(--ease)}
+@keyframes indet{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.strip-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.strip-actions .btn{flex:1 1 auto;padding:0 9px;font-size:.78rem;min-height:36px;white-space:nowrap}
+
+/* filmstrip */
+.filmstrip{position:relative;padding-left:15px;display:flex;flex-direction:column;gap:8px;min-height:60px}
+.filmstrip::before{content:"";position:absolute;left:2px;top:4px;bottom:4px;width:7px;border-radius:4px;background:repeating-linear-gradient(to bottom,var(--line) 0 9px,transparent 9px 20px)}
+.frame{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 8px;cursor:pointer;transition:.16s var(--ease)}
+.frame:hover{border-color:#cfc9fb;box-shadow:var(--sh-1)}
+.frame.is-selected{border-color:var(--brand);box-shadow:0 0 0 3px rgba(115,87,245,.16)}
+.frame.drop-before{border-color:var(--brand);box-shadow:-3px 0 0 0 var(--brand)}
+.frame:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.frame.dragging{opacity:.45}
+.frame .idx{position:absolute;top:-7px;left:-13px;font-family:var(--mono);font-size:9.5px;color:#a3a6b6;background:var(--bg);padding:0 3px}
+.frame img{width:44px;height:44px;object-fit:cover;border-radius:8px;background:#eee}
+.frame .fname{font-size:.78rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame .fmeta{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.frame .fbtns{display:flex;gap:3px}
+.icon-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:.14s var(--ease)}
+.icon-btn:hover{background:#f2f0ff;color:var(--brand);border-color:#e2dffb}
+.icon-btn.danger:hover{background:#fdeef1;color:#e0455f;border-color:#f8d7dd}
+.icon-btn svg{width:15px;height:15px}
+.strip-empty{font-size:.83rem;color:var(--muted);text-align:center;padding:16px 8px;border:1px dashed var(--line);border-radius:12px;background:#fbfbfe}
+
+/* image tools */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chip{min-height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:.79rem;font-weight:600;cursor:pointer;color:var(--ink);transition:.14s var(--ease)}
+.seg button:hover,.chip:hover{border-color:#cfc9fb;color:var(--brand)}
+.seg button.is-on,.chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(115,87,245,.26)}
+.seg.tight button{padding:0 9px;font-size:.75rem}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.field > label{font-size:.8rem;font-weight:700;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center}
+.row > *{flex:1}
+select,input[type="text"],input[type="number"]{width:100%;min-height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;font-size:.87rem;transition:border-color .15s var(--ease)}
+select:focus,input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(115,87,245,.15)}
+input[type="color"]{width:100%;height:38px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.range-row{display:grid;grid-template-columns:1fr 62px;gap:10px;align-items:center}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type="range"]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--brand) var(--p,50%),#e6e5f2 var(--p,50%))}
+input[type="range"]::-moz-range-track{height:5px;border-radius:5px;background:#e6e5f2}
+input[type="range"]::-moz-range-progress{height:5px;border-radius:5px;background:var(--brand)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-6px;border-radius:50%;background:#fff;border:2.5px solid var(--brand);box-shadow:0 3px 8px rgba(30,32,48,.2);transition:transform .14s var(--ease)}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type="range"]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:2.5px solid var(--brand)}
+.readout{font-family:var(--mono);font-size:12px;text-align:center;background:#f4f4fb;border:1px solid var(--line);border-radius:8px;padding:5px 4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.hint{font-size:.76rem;color:var(--muted);line-height:1.5}
+
+/* workspace */
+.workspace{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 22px 20px;background:radial-gradient(circle at 1px 1px,rgba(119,123,140,.26) 1px,transparent 0) 0 0/22px 22px,#eef0f7;min-width:0}
+.canvas-frame{position:relative;display:grid;place-items:center;max-width:100%}
+#previewCanvas{display:block;border-radius:6px;box-shadow:0 24px 54px rgba(30,32,48,.22);background:#fff;touch-action:none;cursor:grab}
+#previewCanvas:active{cursor:grabbing}
+.canvas-frame.is-transparent #previewCanvas{background-image:linear-gradient(45deg,#e4e4ee 25%,transparent 25%,transparent 75%,#e4e4ee 75%),linear-gradient(45deg,#e4e4ee 25%,#fff 25%,#fff 75%,#e4e4ee 75%);background-size:22px 22px;background-position:0 0,11px 11px}
+.empty-state{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;pointer-events:none}
+.empty-state .es-ic{width:54px;height:54px;border-radius:18px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--sh-1)}
+.empty-state .es-ic svg{width:26px;height:26px;color:var(--brand)}
+.empty-state strong{font-size:1rem}
+.empty-state p{font-size:.84rem;color:var(--muted);max-width:34ch}
+.workspace-hint{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8d90a3;text-align:center}
+.zoom-pill{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.9);border:1px solid var(--line);padding:5px 9px;border-radius:8px;color:var(--muted)}
+
+/* right panel tabs */
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f1f1f8;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.ptabs button{min-height:36px;border:none;background:transparent;border-radius:9px;font-size:.76rem;font-weight:700;cursor:pointer;color:var(--muted);transition:.15s var(--ease);padding:0 4px}
+.ptabs button[aria-selected="true"]{background:#fff;color:var(--brand);box-shadow:0 2px 8px rgba(30,32,48,.1)}
+.ptab[hidden]{display:none}
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.layout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.layout-card{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 7px 6px;cursor:pointer;text-align:left;transition:.16s var(--ease);display:block;width:100%}
+.layout-card:hover{border-color:#c9c2fb;transform:translateY(-2px);box-shadow:var(--sh-1)}
+.layout-card.is-on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(115,87,245,.15)}
+.layout-card .mini{position:relative;width:100%;aspect-ratio:1/1;border-radius:7px;overflow:hidden;background:#f4f4fa}
+.layout-card .mini i{position:absolute;background:var(--brand-2);border-radius:2px;transition:.2s var(--ease)}
+.layout-card.is-on .mini i{background:linear-gradient(135deg,var(--brand),var(--accent))}
+.layout-card .lname{display:block;font-size:.68rem;font-weight:700;margin-top:6px;line-height:1.25;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layout-card .lcount{font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:.08em}
+
+/* background panel */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.swatch{position:relative;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;padding:0;transition:.15s var(--ease);overflow:hidden}
+.swatch:hover{transform:translateY(-2px);box-shadow:var(--sh-1)}
+.swatch.is-on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(115,87,245,.16)}
+.swatch span{position:absolute;left:0;right:0;bottom:0;font-family:var(--mono);font-size:8px;letter-spacing:.06em;background:rgba(255,255,255,.9);color:var(--ink);padding:2px 0;text-align:center;text-transform:uppercase}
+.grad-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grad-item{height:52px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;position:relative;transition:.15s var(--ease)}
+.grad-item:hover{transform:translateY(-2px)}
+.grad-item.is-on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(115,87,45,.16)}
+.grad-item span{position:absolute;left:7px;bottom:5px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+
+/* text panel */
+.text-item{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;margin-bottom:10px}
+.text-item.is-on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(115,87,45,.13)}
+.sticker-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.sticker-btn{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:.15s var(--ease);color:var(--brand)}
+.sticker-btn:hover{background:#f4f2ff;border-color:#c9c2fb;transform:translateY(-2px)}
+.sticker-btn svg{width:19px;height:19px}
+.sticker-item{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:7px;background:#fff;font-size:.8rem;font-weight:600}
+
+/* ============ 8. LAYOUT / TEMPLATE GALLERIES ============ */
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:18px}
+.tpl-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;transition:.18s var(--ease);display:flex;flex-direction:column;gap:10px}
+.tpl-card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:#ddd9f7}
+.tpl-preview{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#f3f3fa}
+.tpl-preview i{position:absolute;border-radius:3px}
+.tpl-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tpl-meta h3{font-size:.92rem}
+.tpl-cat{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ============ 9. HOW IT WORKS ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px 24px;overflow:hidden;transition:.18s var(--ease)}
+.step:hover{box-shadow:var(--sh-2);transform:translateY(-3px)}
+.step::after{content:counter(step,decimal-leading-zero);counter-increment:step;position:absolute;right:14px;top:6px;font-family:var(--mono);font-size:46px;font-weight:500;color:rgba(115,87,245,.1)}
+.step .st-ic{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,rgba(115,87,245,.12),rgba(244,114,182,.14));display:grid;place-items:center;color:var(--brand);margin-bottom:16px}
+.step .st-ic svg{width:23px;height:23px}
+.step h3{font-size:1.1rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* ============ 10. FEATURES ============ */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.feature{background:#fff;padding:24px 20px;transition:background .18s var(--ease)}
+.feature:hover{background:#fbfaff}
+.feature .f-ic{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,rgba(115,87,245,.1),rgba(167,139,250,.16));display:grid;place-items:center;color:var(--brand);margin-bottom:13px;transition:.2s var(--ease)}
+.feature:hover .f-ic{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.feature .f-ic svg{width:19px;height:19px}
+.feature h3{font-size:.97rem;margin-bottom:6px}
+.feature p{font-size:.86rem;color:var(--muted)}
+
+/* ============ 11. IDEAS ============ */
+.idea-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:20px}
+.idea-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.18s var(--ease)}
+.idea-card:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
+.mosaic{display:grid;gap:4px;aspect-ratio:16/10;padding:4px;background:#f2f2f9}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:6px;background:#e7e7f1;min-width:0;min-height:0}
+.mosaic[data-shape="a"]{grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a b c" "a d c"}
+.mosaic[data-shape="b"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a a b" "c d b"}
+.mosaic[data-shape="c"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a b b" "a c d"}
+.mosaic[data-shape="d"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;grid-template-areas:"a b" "a c" "d d"}
+.mosaic img:nth-child(1){grid-area:a}
+.mosaic img:nth-child(2){grid-area:b}
+.mosaic img:nth-child(3){grid-area:c}
+.mosaic img:nth-child(4){grid-area:d}
+.idea-body{padding:17px 18px 19px;display:flex;flex-direction:column;gap:8px;flex:1}
+.idea-body h3{font-size:1.02rem}
+.idea-body p{font-size:.86rem;color:var(--muted);flex:1}
+.idea-link{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;font-weight:700;color:var(--brand);background:none;border:none;padding:0;cursor:pointer}
+.idea-link svg{width:14px;height:14px;transition:transform .16s var(--ease)}
+.idea-card:hover .idea-link svg{transform:translateX(4px)}
+
+/* ============ 12. SEO CONTENT ============ */
+.seo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.prose h2{font-size:clamp(1.6rem,2.6vw,2.15rem);margin-bottom:16px}
+.prose h3{font-size:1.1rem;margin:26px 0 10px}
+.prose p{color:var(--muted);margin-bottom:14px;font-size:.97rem}
+.prose ul{display:grid;gap:9px;margin:14px 0 6px}
+.prose li{position:relative;padding-left:24px;color:var(--muted);font-size:.95rem}
+.prose li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--brand),var(--accent))}
+.prose a{color:var(--brand);font-weight:600;border-bottom:1px solid rgba(115,87,45,.3)}
+.keyword-card{background:linear-gradient(160deg,#171a26,#232741);color:#eceafb;border-radius:20px;padding:26px 24px;position:sticky;top:90px}
+.keyword-card h3{color:#fff;font-size:1.05rem;margin-bottom:14px}
+.keyword-card ul{display:flex;flex-wrap:wrap;gap:8px}
+.keyword-card li{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 10px;border-radius:8px;color:#c9c6ee}
+.privacy-note{margin-top:18px;padding:14px 16px;border-radius:12px;background:rgba(115,87,245,.16);border:1px solid rgba(167,139,250,.35);font-size:.85rem;color:#d6d2fb}
+
+/* ============ 13. FAQ ============ */
+.faq-list{display:grid;gap:11px;max-width:840px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.faq-item.is-open{border-color:#d5cffb;box-shadow:var(--sh-1)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;padding:18px 20px;text-align:left;font-weight:700;font-size:.98rem;cursor:pointer;letter-spacing:-.01em}
+.faq-q .fq-ic{flex:none;width:26px;height:26px;border-radius:8px;background:#f3f2fd;display:grid;place-items:center;color:var(--brand);transition:transform .2s var(--ease)}
+.faq-item.is-open .fq-ic{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .28s var(--ease),padding .28s var(--ease)}
+.faq-item.is-open .faq-a{padding:0 20px 18px;max-height:560px}
+.faq-a p{color:var(--muted);font-size:.93rem}
+
+/* ============ 14. FOOTER ============ */
+.site-footer{background:#0e1017;color:#c9cbdb;padding:52px 0 30px;margin-top:20px}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.09)}
+.site-footer .brand{color:#fff}
+.site-footer .brand .mark{box-shadow:none}
+.footer-tag{margin-top:13px;font-size:.9rem;color:#8f93ab;max-width:32ch}
+.socials{display:flex;gap:9px;margin-top:18px}
+.socials span{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#9ea2ba;cursor:not-allowed}
+.footer-col h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7d8199;margin-bottom:14px;font-weight:500}
+.footer-col a,.footer-col button{display:block;padding:7px 0;font-size:.9rem;color:#c9cbdb;background:none;border:none;cursor:pointer;text-align:left;transition:color .15s var(--ease)}
+.footer-col a:hover,.footer-col button:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:.82rem;color:#7d8199}
+.footer-bottom .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+
+/* ============ 15. TOASTS / MODAL ============ */
+.toast-host{position:fixed;right:18px;bottom:18px;z-index:300;display:flex;flex-direction:column;gap:10px;max-width:min(360px,calc(100vw - 36px))}
+.toast{display:flex;gap:10px;align-items:flex-start;background:#171a26;color:#f2f1ff;padding:13px 15px;border-radius:13px;box-shadow:0 18px 40px rgba(14,16,23,.35);font-size:.87rem;font-weight:500;animation:toast-in .24s var(--ease);border:1px solid rgba(255,255,255,.1)}
+.toast .t-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-2);margin-top:6px;flex:none}
+.toast.ok .t-dot{background:#3ddc97}
+.toast.err .t-dot{background:#ff7a90}
+.toast.warn .t-dot{background:#ffc15c}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal-back{position:fixed;inset:0;background:rgba(14,16,23,.55);backdrop-filter:blur(4px);z-index:250;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-back.is-open{display:flex}
+.modal{background:#fff;border-radius:22px;width:min(520px,100%);max-height:92vh;overflow:auto;box-shadow:0 40px 90px rgba(14,16,23,.4);animation:toast-in .22s var(--ease)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:1.1rem}
+.modal-body{padding:20px 22px}
+.modal-foot{padding:16px 22px 22px;display:flex;gap:10px}
+.modal-foot .btn{flex:1}
+.export-summary{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#f5f5fc;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--muted);margin-bottom:16px}
+.spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.confirm-actions{display:flex;gap:10px;margin-top:18px}
+.confirm-actions .btn{flex:1}
+.btn-danger{background:#e0455f;border-color:#e0455f;color:#fff}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* preview mode */
+body.preview-mode .panel,body.preview-mode .editor-tabs,body.preview-mode .workspace-hint{display:none!important}
+body.preview-mode .editor-grid{grid-template-columns:1fr}
+body.preview-mode .workspace{min-height:76vh}
+
+/* ============ 16. RESPONSIVE ============ */
+@media (max-width:1180px){
+  .editor-grid{grid-template-columns:270px minmax(0,1fr) 310px}
+  .nav-links a{padding:8px 10px;font-size:.88rem}
+}
+@media (max-width:1024px){
+  .nav-links{display:none}
+  .nav-toggle{display:inline-flex}
+  .editor-grid{display:block;min-height:0}
+  .panel{max-height:none;border:none;border-top:1px solid var(--line)}
+  .panel-left,.panel-right{display:none}
+  .panel.is-open{display:block}
+  .editor-tabs{display:flex}
+  .workspace{padding:20px 14px 16px;min-height:340px}
+  .panel-right .ad-side{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-copy .lede{max-width:none}
+  .seo-grid{grid-template-columns:1fr}
+  .keyword-card{position:static}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 28px)}
+  .section{padding:46px 0}
+  .hero{padding:34px 0 30px}
+  .hero-actions .btn{flex:1;min-width:160px}
+  .spec-card{left:0;bottom:-14px;padding:10px 12px;gap:12px}
+  .spec-card dd{font-size:12px}
+  .tb-status{order:3;width:100%;margin-left:0;text-align:center}
+  .layout-grid{grid-template-columns:repeat(4,1fr)}
+  .sticker-grid{grid-template-columns:repeat(6,1fr)}
+  .footer-top{grid-template-columns:1fr}
+  .ad-slot{width:calc(100% - 28px)}
+}
+@media (max-width:430px){
+  .layout-grid{grid-template-columns:repeat(3,1fr)}
+  .swatches{grid-template-columns:repeat(4,1fr)}
+  .ptabs{grid-template-columns:repeat(2,1fr)}
+  .strip-actions{flex-wrap:wrap}
+  .strip-actions .btn{flex:1 1 44%}
+  .editor-topbar{gap:8px}
+  .tb-btn{padding:0 10px;font-size:.8rem}
+  .trust li{font-size:.78rem;padding:6px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#editor">Skip to the collage editor</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#home" class="brand" aria-label="CollageCraft home">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      CollageCraft
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#editor">Create Collage</a>
+      <a href="#templates">Templates</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-primary btn-sm" data-scroll="#editor">Start Creating</button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a><a href="#editor">Create Collage</a><a href="#templates">Templates</a>
+    <a href="#features">Features</a><a href="#how">How It Works</a><a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<!-- ============ AD 1 : HEADER BANNER ============ -->
+<div class="ad-wrap">
+  <div class="ad-slot ad-banner" data-ad="header-banner">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame">
+      <!-- ADSTERRA HEADER BANNER START -->
+      <!-- PASTE YOUR ADSTERRA AD CODE HERE (728x90 desktop / responsive mobile unit) -->
+      <!-- ADSTERRA HEADER BANNER END -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="num">01</span> Free online photo collage maker</p>
+      <h1 id="hero-title">Create <span class="grad-text">Stunning</span> Photo Collages Online for Free</h1>
+      <p class="lede">Combine your favorite photos into beautiful collages. Choose from dozens of layouts, customize backgrounds, adjust spacing, and download your creation in seconds.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-scroll="#editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Create Your Collage
+        </button>
+        <button class="btn" data-scroll="#editor" data-open-tab="layouts">Explore Layouts</button>
+      </div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>100% Free to Use</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No Account Required</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your Photos Stay Private</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-collage">
+        <img src="https://images.pexels.com/photos/30692825/pexels-photo-30692825.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Friends celebrating a birthday with cake and balloons in a photo collage frame" width="940" height="650" loading="eager" decoding="async">
+        <img src="https://images.pexels.com/photos/18195782/pexels-photo-18195782.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Bride and groom smiling in a photo collage frame" width="940" height="650" loading="eager" decoding="async">
+        <img src="https://images.pexels.com/photos/5915599/pexels-photo-5915599.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Family on a beach at sunset in a photo collage frame" width="940" height="650" loading="lazy" decoding="async">
+        <img src="https://images.pexels.com/photos/36713424/pexels-photo-36713424.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Group of friends at an outdoor birthday party in a photo collage frame" width="940" height="650" loading="lazy" decoding="async">
+        <img src="https://images.pexels.com/photos/41003/blue-summer-woman-mom-41003.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Mother and baby on a sunny beach in a photo collage frame" width="940" height="650" loading="lazy" decoding="async">
+      </div>
+      <dl class="spec-card">
+        <div><dt>Gap</dt><dd id="specGap">08 px</dd></div>
+        <div><dt>Radius</dt><dd id="specRadius">08 px</dd></div>
+        <div><dt>Format</dt><dd id="specRatio">1:1</dd></div>
+        <span class="dot" title="Live preview"></span>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AD 2 : BELOW HERO ============ -->
+<div class="ad-wrap">
+  <div class="ad-slot ad-banner" data-ad="hero-banner">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame">
+      <!-- ADSTERRA HERO / CONTENT BANNER START -->
+      <!-- PASTE YOUR ADSTERRA RESPONSIVE DISPLAY BANNER CODE HERE -->
+      <!-- ADSTERRA HERO / CONTENT BANNER END -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ EDITOR ============ -->
+<section class="section editor-section" id="editor" aria-labelledby="editor-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="num">02</span> Collage studio</p>
+      <h2 id="editor-title">Your light table</h2>
+      <p class="lede">Drop your photos on the left, pick a layout, then tune spacing, corners, backgrounds and filters. Everything renders live — and everything you see is what downloads.</p>
+    </div>
+
+    <div class="editor-shell">
+      <!-- TOP TOOLBAR -->
+      <div class="editor-topbar">
+        <div class="tb-group">
+          <button class="tb-btn" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 8"/></svg>Undo
+          </button>
+          <button class="tb-btn" id="btnRedo" title="Redo (Ctrl+Shift+Z)" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M21 13a9 9 0 1 1-3-7.7L21 8"/></svg>Redo
+          </button>
+          <button class="tb-btn" id="btnReset" title="Reset settings to defaults">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset
+          </button>
+          <button class="tb-btn" id="btnPreview" title="Toggle full-screen preview" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Preview
+          </button>
+        </div>
+        <p class="tb-status mono" id="tbStatus" role="status" aria-live="polite">0 photos · 2×2 · 1600 × 1600</p>
+        <div class="tb-group">
+          <button class="btn btn-primary btn-sm" id="btnDownload" style="min-height:38px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE PANEL SWITCHER -->
+      <div class="editor-tabs" role="tablist" aria-label="Editor panels">
+        <button role="tab" id="mtabPhotos" aria-selected="true" aria-controls="panelPhotos">Photos</button>
+        <button role="tab" id="mtabTools" aria-selected="false" aria-controls="panelTools">Customize</button>
+      </div>
+
+      <div class="editor-grid">
+        <!-- LEFT : PHOTO LIBRARY -->
+        <aside class="panel panel-left is-open" id="panelPhotos" aria-label="Photo library">
+          <div class="panel-title">
+            <h3>Photos</h3>
+            <span class="count mono" id="countLabel">0 / 40</span>
+          </div>
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload photos: drag and drop or click to browse">
+            <span class="dz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg>
+            </span>
+            <strong>Drag &amp; Drop Your Photos Here</strong>
+            <span>or click to browse your device</span>
+            <span class="dz-formats">JPG · PNG · WEBP · GIF — up to 25 MB each</span>
+            <div class="progress" id="uploadProgress" aria-hidden="true"><i></i></div>
+          </div>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+
+          <div class="strip-actions">
+            <button class="btn" id="btnAddMore">+ Add photos</button>
+            <button class="btn btn-ghost" id="btnClearPhotos">Clear all</button>
+            <button class="btn btn-ghost" id="btnStartOver" title="Clear photos and restore every default setting">Start over</button>
+          </div>
+
+          <ul class="filmstrip" id="filmstrip" aria-label="Uploaded photos"></ul>
+          <p class="strip-empty" id="stripEmpty">No frames yet. Your photos appear here as a contact strip.</p>
+
+          <!-- SELECTED IMAGE TOOLS -->
+          <div class="tool-group" id="imageTools" hidden>
+            <span class="group-label">Selected frame</span>
+            <div class="field">
+              <label for="imgFilter">Filter</label>
+              <select id="imgFilter">
+                <option value="original">Original</option><option value="grayscale">Grayscale</option>
+                <option value="sepia">Sepia</option><option value="brightness">Brightness</option>
+                <option value="contrast">Contrast</option><option value="saturation">Saturation</option>
+                <option value="warm">Warm</option><option value="cool">Cool</option><option value="vintage">Vintage</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Rotate</label>
+              <div class="seg tight">
+                <button data-rot="-90" title="Rotate 90° counter-clockwise">↺ 90°</button>
+                <button data-rot="90" title="Rotate 90° clockwise">↻ 90°</button>
+                <button data-rot="180" title="Rotate 180°">180°</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Flip</label>
+              <div class="seg tight">
+                <button data-flip="h">Horizontal</button>
+                <button data-flip="v">Vertical</button>
+                <button data-crop="reset">Reset crop</button>
+              </div>
+            </div>
+            <p class="hint">Tip: drag the photo directly on the canvas to reposition its crop.</p>
+          </div>
+
+          <!-- AD 3 : EDITOR SIDEBAR 300x250 -->
+          <div class="ad-slot ad-side" data-ad="sidebar-300x250" style="margin-top:20px">
+            <span class="ad-label">Advertisement</span>
+            <div class="ad-frame">
+              <!-- ADSTERRA EDITOR SIDEBAR AD START -->
+              <!-- PASTE YOUR ADSTERRA 300x250 SIDEBAR AD CODE HERE -->
+              <!-- ADSTERRA EDITOR SIDEBAR AD END -->
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER : WORKSPACE -->
+        <div class="workspace" id="workspace">
+          <span class="zoom-pill mono" id="zoomPill">Light table</span>
+          <div class="canvas-frame" id="canvasFrame">
+            <canvas id="previewCanvas" aria-label="Live collage preview. Drag photos to reposition their crop."></canvas>
+            <div class="empty-state" id="emptyState">
+              <span class="es-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+              </span>
+              <strong>Your collage will appear here.</strong>
+              <p>Upload some photos to get started — then drag them around the light table to perfect the crop.</p>
+            </div>
+          </div>
+          <p class="workspace-hint">Click a photo to select · drag to reposition its crop · drag text and stickers to move them</p>
+        </div>
+
+        <!-- RIGHT : INSTRUMENT PANEL -->
+        <aside class="panel panel-right" id="panelTools" aria-label="Collage settings">
+          <div class="ptabs" role="tablist" aria-label="Setting groups">
+            <button role="tab" aria-selected="true" data-tab="layouts">Layouts</button>
+            <button role="tab" aria-selected="false" data-tab="adjust">Adjust</button>
+            <button role="tab" aria-selected="false" data-tab="background">Background</button>
+            <button role="tab" aria-selected="false" data-tab="text">Text</button>
+          </div>
+
+          <!-- LAYOUTS -->
+          <div class="ptab" data-panel="layouts" role="tabpanel">
+            <div class="cat-chips" id="catChips"></div>
+            <div class="layout-grid" id="layoutGrid"></div>
+            <p class="hint" id="layoutHint" style="margin-top:12px">Each layout has its own geometry — switching keeps your photos in frame order.</p>
+          </div>
+
+          <!-- ADJUST -->
+          <div class="ptab" data-panel="adjust" role="tabpanel" hidden>
+            <div class="field">
+              <label for="rGap">Image spacing</label>
+              <div class="range-row"><input type="range" id="rGap" min="0" max="40" step="1" value="8"><output class="readout" id="oGap">8 px</output></div>
+            </div>
+            <div class="field">
+              <label for="rRadius">Corner radius</label>
+              <div class="range-row"><input type="range" id="rRadius" min="0" max="50" step="1" value="8"><output class="readout" id="oRadius">8 px</output></div>
+            </div>
+            <div class="field">
+              <label for="rBorder">Border width</label>
+              <div class="range-row"><input type="range" id="rBorder" min="0" max="20" step="1" value="0"><output class="readout" id="oBorder">0 px</output></div>
+            </div>
+            <div class="field">
+              <label for="cBorder">Border color</label>
+              <input type="color" id="cBorder" value="#ffffff">
+            </div>
+            <div class="field">
+              <label>Image ratio (canvas shape)</label>
+              <div class="seg tight" id="ratioSeg">
+                <button data-ratio="1,1">1:1</button><button data-ratio="4,5">4:5</button><button data-ratio="3,2">3:2</button>
+                <button data-ratio="2,3">2:3</button><button data-ratio="16,9">16:9</button><button data-ratio="9,16">9:16</button>
+                <button data-ratio="4,3">4:3</button>
+                <button data-ratio="custom">Custom</button>
+              </div>
+              <div class="row" id="customRatio" hidden style="margin-top:8px">
+                <input type="number" id="crW" value="4" min="1" max="40" step="1" aria-label="Custom ratio width">
+                <span class="mono" aria-hidden="true">:</span>
+                <input type="number" id="crH" value="5" min="1" max="40" step="1" aria-label="Custom ratio height">
+              </div>
+            </div>
+            <div class="field">
+              <label>Canvas size</label>
+              <div class="seg tight" id="sizeSeg">
+                <button data-size="small">Small</button><button data-size="medium" class="is-on">Medium</button>
+                <button data-size="large">Large</button><button data-size="high">High Res</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Image fit</label>
+              <div class="seg tight" id="fitSeg">
+                <button data-fit="cover" class="is-on">Cover</button><button data-fit="contain">Contain</button>
+              </div>
+            </div>
+            <button class="btn btn-block" id="btnOpenExport">Export settings…</button>
+          </div>
+
+          <!-- BACKGROUND -->
+          <div class="ptab" data-panel="background" role="tabpanel" hidden>
+            <span class="group-label">Solid colors</span>
+            <div class="swatches" id="solidSwatches"></div>
+            <div class="field" style="margin-top:14px">
+              <label for="cCustom">Custom color</label>
+              <input type="color" id="cCustom" value="#EDE9FE">
+            </div>
+            <span class="group-label" style="margin-top:16px">Gradient presets</span>
+            <div class="grad-list" id="gradList"></div>
+            <span class="group-label" style="margin-top:16px">Custom gradient</span>
+            <div class="row" style="margin-bottom:12px">
+              <input type="color" id="cgA" value="#7357F5" aria-label="Gradient start color">
+              <input type="color" id="cgB" value="#F472B6" aria-label="Gradient end color">
+            </div>
+            <div class="field">
+              <label for="cgAngle">Angle</label>
+              <div class="range-row"><input type="range" id="cgAngle" min="0" max="360" step="5" value="135"><output class="readout" id="oAngle">135°</output></div>
+            </div>
+            <div class="seg tight">
+              <button data-bg="custom">Apply gradient</button>
+              <button data-bg="transparent">Transparent (PNG)</button>
+            </div>
+            <p class="hint" style="margin-top:10px">Transparent backgrounds export as PNG with alpha; JPEG fills them with white.</p>
+          </div>
+
+          <!-- TEXT & STICKERS -->
+          <div class="ptab" data-panel="text" role="tabpanel" hidden>
+            <button class="btn btn-block" id="btnAddText">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg>
+              Add text
+            </button>
+            <div id="textList" style="margin-top:12px"></div>
+            <span class="group-label" style="margin-top:18px">Stickers</span>
+            <div class="sticker-grid" id="stickerGrid"></div>
+            <div id="stickerList" style="margin-top:12px"></div>
+            <p class="hint" style="margin-top:10px">Everything added here is drawn into the downloaded file, exactly where you place it.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AD 4 : MID PAGE ============ -->
+<div class="ad-wrap">
+  <div class="ad-slot ad-banner" data-ad="mid-page-banner">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame">
+      <!-- ADSTERRA MID-PAGE AD START -->
+      <!-- PASTE YOUR ADSTERRA RESPONSIVE BANNER CODE HERE -->
+      <!-- ADSTERRA MID-PAGE AD END -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ TEMPLATES ============ -->
+<section class="section" id="templates" aria-labelledby="templates-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="num">03</span> Premade templates</p>
+      <h2 id="templates-title">Start from a finished look</h2>
+      <p class="lede">Each template bundles a layout with its own background, spacing and corner style. Your photos stay exactly where they are.</p>
+    </div>
+    <div class="tpl-grid" id="templateGrid"></div>
+  </div>
+</section>
+
+<!-- ============ AD 5 : BELOW TEMPLATES ============ -->
+<div class="ad-wrap">
+  <div class="ad-slot ad-banner" data-ad="templates-banner">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame">
+      <!-- ADSTERRA BELOW TEMPLATE GALLERY AD START -->
+      <!-- PASTE YOUR ADSTERRA RESPONSIVE DISPLAY AD CODE HERE -->
+      <!-- ADSTERRA BELOW TEMPLATE GALLERY AD END -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="num">04</span> How it works</p>
+      <h2 id="how-title">Three steps to a finished collage</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg></span>
+        <h3>Step 1 — Upload Your Photos</h3>
+        <p>Choose multiple images from your device and upload them directly into the editor.</p>
+      </article>
+      <article class="step reveal">
+        <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="#fff"/><circle cx="15" cy="12" r="2.2" fill="#fff"/><circle cx="8" cy="18" r="2.2" fill="#fff"/></svg></span>
+        <h3>Step 2 — Customize Your Collage</h3>
+        <p>Explore layouts, adjust spacing, change backgrounds, and personalize your design.</p>
+      </article>
+      <article class="step reveal">
+        <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+        <h3>Step 3 — Download Your Creation</h3>
+        <p>Export your finished collage as a high-quality PNG or JPEG image.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="num">05</span> Features</p>
+      <h2 id="features-title">A full photo collage editor, in one tab</h2>
+      <p class="lede">Twelve reasons creators, families and small businesses keep this free picture collage maker bookmarked.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg></span><h3>Multiple Photo Uploads</h3><p>Drop dozens of JPG, PNG or WebP files at once and see them appear instantly.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><h3>Beautiful Collage Layouts</h3><p>37 real grid, editorial, social and occasion layouts — each with its own geometry.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/></svg></span><h3>Custom Backgrounds</h3><p>Solid colors, seven gradient presets, your own two-stop gradient, or transparency.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16"/><path d="M4 16h16"/><circle cx="9" cy="8" r="2.4" fill="#fff"/><circle cx="15" cy="16" r="2.4" fill="#fff"/></svg></span><h3>Adjustable Spacing</h3><p>Slide the gap from 0 to 40 px and watch the frames part in real time.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9a5 5 0 0 1 5-5h11"/><path d="M4 20h11"/></svg></span><h3>Rounded Photo Corners</h3><p>Soften every frame up to a 50 px radius for a modern, app-store look.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity=".35"/><path d="M3 12h18"/></svg></span><h3>Image Filters</h3><p>Grayscale, sepia, warmth, vintage and more — applied to the export, not just the preview.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg></span><h3>Text &amp; Decorations</h3><p>Custom fonts, colors, alignment and rotation, plus hearts, stars and sparkles.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>High-Resolution Downloads</h3><p>Export up to 3000 px on the long edge as PNG or JPEG at three quality levels.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m17 8 5 5M22 8l-5 5"/></svg></span><h3>No Account Required</h3><p>No sign-up, no email, no paywall — the whole editor is yours the moment you land.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Private Browser-Based Editing</h3><p>Your pixels never leave your device — image processing runs entirely in the browser.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><h3>Mobile-Friendly Editor</h3><p>Collapsible panels and touch-friendly controls on phones, tablets and desktops.</p></article>
+      <article class="feature"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.4 9l5.6.5-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5 9.6 9 12 3.5Z"/></svg></span><h3>Free to Use</h3><p>Unlimited collages, unlimited downloads, no watermarks on your finished images.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IDEAS ============ -->
+<section class="section" id="ideas" aria-labelledby="ideas-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="num">06</span> Popular collage ideas</p>
+      <h2 id="ideas-title">What will you make?</h2>
+      <p class="lede">Pick an occasion and the editor loads a matching layout and background instantly.</p>
+    </div>
+    <div class="idea-grid" id="ideaGrid">
+      <article class="idea-card reveal"><div class="mosaic" data-shape="a" data-photos="11091807,5915599,11091818,5479885"></div><div class="idea-body"><h3>Family Photo Collage</h3><p>Bring generations together in one frame — perfect for reunions, holidays and mantelpiece prints.</p><button class="idea-link" data-layout="family" data-bg="#FFFFFF">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="b" data-photos="30692825,7155966,7337107,30870953"></div><div class="idea-body"><h3>Birthday Photo Collage</h3><p>Cake, balloons and big smiles stacked into a cheerful grid you can post the same day.</p><button class="idea-link" data-layout="birthday" data-gradient="Cotton Candy">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="c" data-photos="18195782,7777910,3673464,34489061"></div><div class="idea-body"><h3>Wedding Photo Collage</h3><p>An elegant editorial arrangement for first looks, portraits and candid reception moments.</p><button class="idea-link" data-layout="wedding" data-bg="#FFF6E9">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="d" data-photos="11091807,5479885,4175659,28967918"></div><div class="idea-body"><h3>Travel Photo Collage</h3><p>Mix wide landscapes with close-up moments from a single trip in one photo grid.</p><button class="idea-link" data-layout="travel" data-gradient="Ocean Blue">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="b" data-photos="36713424,35329741,7337107,34489061"></div><div class="idea-body"><h3>Instagram Photo Collage</h3><p>Build a 1:1 or 4:5 post that fits the feed perfectly, then export at 1200 px.</p><button class="idea-link" data-layout="igsq" data-bg="#FFFFFF">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="a" data-photos="7155966,30870953,36713424,35329741"></div><div class="idea-body"><h3>Best Friends Collage</h3><p>A playful mixed grid for friendship anniversaries, group chats and throwback posts.</p><button class="idea-link" data-layout="friendship" data-gradient="Pastel Rainbow">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="c" data-photos="41003,5479885,11091818,11091807"></div><div class="idea-body"><h3>Baby Photo Collage</h3><p>Soft rounded frames and gentle tones for monthly milestones and first-year recaps.</p><button class="idea-link" data-layout="baby" data-gradient="Cotton Candy">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="d" data-photos="3673464,4175659,7777910,18195782"></div><div class="idea-body"><h3>Anniversary Collage</h3><p>Tell the story of a relationship in years, from the first photo to the latest one.</p><button class="idea-link" data-layout="anniversary" data-bg="#FCE7F3">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="a" data-photos="7337107,28967918,5915599,30692825"></div><div class="idea-body"><h3>Graduation Collage</h3><p>Celebrate the milestone with a bold grid of cap, ceremony and proud-family shots.</p><button class="idea-link" data-layout="graduation" data-gradient="Purple Dream">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+      <article class="idea-card reveal"><div class="mosaic" data-shape="b" data-photos="41003,5915599,28967918,4175659"></div><div class="idea-body"><h3>Vacation Memories</h3><p>Bundle a whole holiday — beaches, sunsets and city streets — into a single shareable image.</p><button class="idea-link" data-layout="mixed" data-gradient="Sunset">Create now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEO CONTENT ============ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap seo-grid">
+    <div class="prose">
+      <p class="eyebrow"><span class="num">07</span> About the tool</p>
+      <h2 id="about-title">Make a photo collage online in seconds</h2>
+      <p>CollageCraft is a free online photo collage maker that runs entirely in your browser. Upload your pictures, choose a layout from our library of grids, editorial arrangements and social-media formats, then adjust spacing, corner radius, borders, backgrounds and filters until the composition feels right. When you are happy with it, download a high-resolution PNG or JPEG — no watermark, no account, no waiting.</p>
+      <p>Because this picture collage maker uses your browser's own rendering engine, your photos stay on your device during normal editing. Nothing is sent to a server, so private family pictures, client proofs and travel photos remain private. It also means the editor starts instantly: there is no software to install and no queue to wait in.</p>
+      <h3>From a handful of photos to a finished grid</h3>
+      <p>Start with two pictures for a simple side-by-side comparison, or push it to sixteen frames for a dense photo grid. Every layout supports drag-and-drop reordering in the filmstrip, so the photo you want in the big center slot is always one drag away.</p>
+      <ul>
+        <li><a href="#editor">Photo collage editor</a> with live preview and 37 distinct layouts.</li>
+        <li><a href="#templates">Template gallery</a> for minimalist, aesthetic, birthday, wedding and travel looks.</li>
+        <li><a href="#features">Full feature list</a> covering filters, text, stickers and export options.</li>
+        <li><a href="#faq">Frequently asked questions</a> about formats, privacy and mobile support.</li>
+      </ul>
+      <h3>Who uses this free collage creator</h3>
+      <p>Instagram and Pinterest creators assembling posts, bloggers illustrating round-ups, students building project boards, families marking anniversaries and birthdays, photographers delivering quick proof sheets, and small businesses designing simple promo graphics. Pick an occasion below the editor and the matching layout loads instantly.</p>
+    </div>
+    <aside class="keyword-card">
+      <h3>What you can build</h3>
+      <ul>
+        <li>Photo Collage Maker</li><li>Free Photo Collage Maker</li><li>Online Photo Collage Maker</li>
+        <li>Make a Photo Collage Online</li><li>Create Photo Collages</li><li>Picture Collage Maker</li>
+        <li>Free Online Collage Creator</li><li>Photo Grid Maker</li><li>Instagram Collage Maker</li>
+        <li>Custom Photo Collage</li><li>Photo Collage Editor</li>
+      </ul>
+      <p class="privacy-note"><strong>Privacy first:</strong> your images are processed locally in your browser. Third-party advertising scripts on this page may set their own cookies or use tracking technologies according to their own policies.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="num">08</span> FAQ</p>
+      <h2 id="faq-title">Questions, answered</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Is this photo collage maker free?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Yes. You can create and download photo collages for free using the online editor.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need to create an account?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>No. You can use the collage maker directly in your browser without registering.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How many photos can I add?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>You can add multiple photographs. The practical limit depends on your device memory and browser capabilities.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I download my collage?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Yes. You can export your finished collage as a PNG or JPEG image.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I customize collage layouts?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Yes. You can choose from different grid layouts and customize spacing, backgrounds, borders, and more.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Are my photos uploaded to a server?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>No. Image processing happens locally in your browser.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Does the collage maker work on mobile?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Yes. The website is designed to work on desktop, tablet, and mobile browsers.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I use my collage on Instagram?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Yes. Choose a suitable square, portrait, or story format and download your collage.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I add text to my collage?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Yes. Use the text tools to personalize your design.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Which image formats are supported?<span class="fq-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>The editor supports common formats including JPG, JPEG, PNG, and WebP.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AD 6 : FOOTER ============ -->
+<div class="ad-wrap">
+  <div class="ad-slot ad-banner" data-ad="footer-banner">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame">
+      <!-- ADSTERRA FOOTER AD START -->
+      <!-- PASTE YOUR ADSTERRA RESPONSIVE BANNER CODE HERE -->
+      <!-- ADSTERRA FOOTER AD END -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CollageCraft</span>
+        <p class="footer-tag">Create, Customize &amp; Celebrate Your Memories.</p>
+        <div class="socials" aria-label="Social media placeholders">
+          <span title="Add your Instagram link" role="img" aria-label="Instagram link placeholder"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span title="Add your Facebook link" role="img" aria-label="Facebook link placeholder"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 8h3V4.5h-3A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1Z"/></svg></span>
+          <span title="Add your Pinterest link" role="img" aria-label="Pinterest link placeholder"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M10 20c-.4-1.5 0-3 .5-5 .4-1.6-.6-3 .5-4 1.4-1.2 4-.4 4 1.6 0 2.4-1.6 4.4-3.4 4-1 0-1.8-.8-1.5-2"/></svg></span>
+          <span title="Add your YouTube link" role="img" aria-label="YouTube link placeholder"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m11 10 4 2-4 2Z"/></svg></span>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Product</h4>
+        <a href="#home">Home</a><a href="#editor">Create Collage</a><a href="#templates">Templates</a><a href="#features">Features</a>
+      </div>
+      <div class="footer-col"><h4>Support</h4>
+        <a href="#faq">FAQ</a><button data-placeholder="Privacy Policy">Privacy Policy</button><button data-placeholder="Terms of Use">Terms of Use</button><button data-placeholder="Contact Us">Contact Us</button>
+      </div>
+      <div class="footer-col"><h4>Collage ideas</h4>
+        <a href="#ideas">Family Photo Collage</a><a href="#ideas">Birthday Photo Collage</a><a href="#ideas">Wedding Photo Collage</a><a href="#ideas">Instagram Collage</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> CollageCraft — Free online photo collage maker. All photos are processed in your browser.</span>
+      <span class="mono">No account · No watermark · No upload</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ EXPORT MODAL ============ -->
+<div class="modal-back" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="exportTitle">Download your collage</h3>
+      <button class="icon-btn" id="exportClose" aria-label="Close export dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="export-summary mono" id="exportSummary">PNG · 2000 px · High</div>
+      <div class="field"><label for="exFormat">Format</label>
+        <select id="exFormat"><option value="png">PNG (supports transparency)</option><option value="jpeg">JPEG (smaller file)</option></select>
+      </div>
+      <div class="field"><label for="exSize">Output resolution (long edge)</label>
+        <select id="exSize"><option value="800">800 px</option><option value="1200">1200 px</option><option value="2000" selected>2000 px</option><option value="3000">3000 px</option></select>
+      </div>
+      <div class="field" id="qualityField"><label for="exQuality">Image quality</label>
+        <select id="exQuality"><option value="0.75">Standard</option><option value="0.9" selected>High</option><option value="0.97">Maximum</option></select>
+      </div>
+      <div class="field" id="alphaField"><label><input type="checkbox" id="exAlpha" checked style="width:auto;min-height:auto;margin-right:7px">Transparent background</label></div>
+      <p class="hint">The export is rendered fresh at the resolution you choose — not a screenshot of the preview.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="exportCancel">Cancel</button>
+      <button class="btn btn-primary" id="exportGo">Download collage</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CollageCraft — Photo Collage Maker
+   PART 1: configuration · layout library · presets · state · history
+   ===================================================================== */
+'use strict';
+
+/* ---------- ADSTERRA CONFIGURATION --------------------------------
+   Set ADS_ENABLED to false to hide every ad container on the page.
+   Paste each Adsterra unit INSIDE the matching .ad-frame block in the
+   HTML above — do not modify the supplied script attributes:
+     1. ADSTERRA HEADER BANNER        (728x90 / responsive)
+     2. ADSTERRA HERO / CONTENT BANNER(responsive display)
+     3. ADSTERRA EDITOR SIDEBAR AD    (300x250, desktop only)
+     4. ADSTERRA MID-PAGE AD          (responsive)
+     5. ADSTERRA BELOW TEMPLATES AD   (responsive)
+     6. ADSTERRA FOOTER AD            (responsive)
+   Each placement is independent and individually identifiable.
+   The site stays fully usable if an ad never loads.               ---- */
+const ADS_ENABLED = true;
+
+const CFG = {
+  maxImages: 40,
+  maxFileMB: 25,
+  historyLimit: 40,
+  refWidth: 1200,              // reference width: gap/radius/text px are defined here
+  sizes: { small: 1080, medium: 1600, large: 2400, high: 3200 },
+  storageKey: 'collagecraft:settings:v1'
+};
+
+/* ---------- tiny helpers ---------- */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const uid = () => 'x' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+
+function toast(msg, kind) {
+  const host = $('#toastHost');
+  if (!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + (kind || '');
+  const dot = document.createElement('span');
+  dot.className = 't-dot';
+  const txt = document.createElement('span');
+  txt.textContent = msg;
+  el.append(dot, txt);
+  host.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .25s, transform .25s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(6px)';
+    setTimeout(() => el.remove(), 260);
+  }, 3600);
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  if (typeof ctx.roundRect === 'function') { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* =====================================================================
+   LAYOUT LIBRARY — every entry carries its own normalized slot geometry
+   slot = [x, y, width, height] in 0..1 coordinates
+   ===================================================================== */
+const matrix = (c, r) => {
+  const a = [];
+  for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) a.push([x / c, y / r, 1 / c, 1 / r]);
+  return a;
+};
+const row = n => Array.from({ length: n }, (_, i) => [i / n, 0, 1 / n, 1]);
+const col = n => Array.from({ length: n }, (_, i) => [0, i / n, 1, 1 / n]);
+const L = (id, name, cat, ratio, slots) => ({ id, name, cat, ratio, slots });
+
+const CATS = [
+  { id: 'basic', name: 'Basic grids' },
+  { id: 'creative', name: 'Creative' },
+  { id: 'social', name: 'Social' },
+  { id: 'occasion', name: 'Occasions' }
+];
+
+const LAYOUTS = [
+  /* ---- A. BASIC GRIDS ---- */
+  L('p1', '1 Photo', 'basic', [4, 5], [[0, 0, 1, 1]]),
+  L('2h', '2 Photos Horizontal', 'basic', [3, 2], row(2)),
+  L('2v', '2 Photos Vertical', 'basic', [2, 3], col(2)),
+  L('3h', '3 Photos Horizontal', 'basic', [3, 1], row(3)),
+  L('3v', '3 Photos Vertical', 'basic', [1, 3], col(3)),
+  L('grid4', '4 Photo Grid', 'basic', [1, 1], matrix(2, 2)),
+  L('grid5', '5 Photo Grid', 'basic', [4, 3],
+    [[0, 0, 1 / 3, .5], [1 / 3, 0, 1 / 3, .5], [2 / 3, 0, 1 / 3, .5], [0, .5, .5, .5], [.5, .5, .5, .5]]),
+  L('grid6', '6 Photo Grid', 'basic', [3, 2], matrix(3, 2)),
+  L('grid8', '8 Photo Grid', 'basic', [4, 2], matrix(4, 2)),
+  L('grid9', '9 Photo Grid', 'basic', [1, 1], matrix(3, 3)),
+  L('grid12', '12 Photo Grid', 'basic', [4, 3], matrix(4, 3)),
+  L('grid16', '16 Photo Grid', 'basic', [1, 1], matrix(4, 4)),
+
+  /* ---- B. CREATIVE LAYOUTS ---- */
+  L('asym', 'Asymmetrical Grid', 'creative', [4, 5],
+    [[0, 0, .6, .62], [.6, 0, .4, .31], [.6, .31, .4, .31], [0, .62, .33, .38], [.33, .62, .34, .38], [.67, .62, .33, .38]]),
+  L('magazine', 'Magazine Layout', 'creative', [4, 5],
+    [[0, 0, .58, 1], [.58, 0, .42, .42], [.58, .42, .42, .28], [.58, .7, .42, .3]]),
+  L('pinterest', 'Pinterest Style', 'creative', [2, 3],
+    [[0, 0, .3333, .55], [0, .55, .3333, .45], [.3333, 0, .3333, .4], [.3333, .4, .3333, .6],
+     [.6667, 0, .3333, .62], [.6667, .62, .3333, .38]]),
+  L('editorial', 'Modern Editorial', 'creative', [4, 3],
+    [[0, 0, .64, .58], [.64, 0, .36, .29], [.64, .29, .36, .29], [0, .58, 1, .42]]),
+  L('minimalist', 'Minimalist Grid', 'creative', [4, 5],
+    [[0, 0, .62, 1], [.62, 0, .38, .48], [.62, .52, .38, .48]]),
+  L('masonry', 'Masonry Layout', 'creative', [4, 5],
+    [[0, 0, .3333, .6], [0, .6, .3333, .4], [.3333, 0, .3333, .4], [.3333, .4, .3333, .6],
+     [.6667, 0, .3333, .5], [.6667, .5, .3333, .5]]),
+  L('largeCenter', 'Large Center Photo', 'creative', [1, 1],
+    [[.25, 0, .5, 1], [0, 0, .25, .5], [0, .5, .25, .5], [.75, 0, .25, .5], [.75, .5, .25, .5]]),
+  L('featured', 'Featured Photo', 'creative', [4, 3],
+    [[0, 0, 1, .46], [0, .46, .5, .27], [.5, .46, .5, .27], [0, .75, .5, .25], [.5, .75, .5, .25]]),
+  L('mixed', 'Mixed Rectangle Grid', 'creative', [4, 3],
+    [[0, 0, .4, .4], [.4, 0, .6, .4], [0, .4, .6, .3], [.6, .4, .4, .3], [0, .7, 1, .3]]),
+  L('diagonal', 'Diagonal Composition', 'creative', [1, 1],
+    [[0, 0, .4, .45], [.4, 0, .6, .225], [.4, .225, .6, .225], [0, .45, .3, .55],
+     [.3, .45, .35, .55], [.65, .45, .35, .55]]),
+
+  /* ---- C. SOCIAL MEDIA FORMATS ---- */
+  L('igsq', 'Instagram Square', 'social', [1, 1],
+    [[0, 0, .6, 1], [.6, 0, .4, .5], [.6, .5, .4, .5]]),
+  L('igport', 'Instagram Portrait', 'social', [4, 5],
+    [[0, 0, 1, .5], [0, .5, .5, .5], [.5, .5, .5, .5]]),
+  L('igstory', 'Instagram Story', 'social', [9, 16],
+    [[0, 0, 1, .4], [0, .4, 1, .3], [0, .7, 1, .3]]),
+  L('fbpost', 'Facebook Post', 'social', [191, 100],
+    [[0, 0, .66, 1], [.66, 0, .34, .5], [.66, .5, .34, .5]]),
+  L('pin', 'Pinterest Pin', 'social', [2, 3],
+    [[0, 0, 1, .34], [0, .34, .5, .33], [.5, .34, .5, .33], [0, .67, 1, .33]]),
+  L('ytpost', 'YouTube Community', 'social', [4, 3],
+    [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, 1, .5]]),
+  L('tiktok', 'TikTok Cover', 'social', [9, 16],
+    [[0, 0, 1, .45], [0, .45, .5, .55], [.5, .45, .5, .55]]),
+
+  /* ---- D. SPECIAL OCCASIONS ---- */
+  L('birthday', 'Birthday Collage', 'occasion', [4, 5],
+    [[0, 0, 1, .4], [0, .4, .33, .3], [.33, .4, .34, .3], [.67, .4, .33, .3], [0, .7, 1, .3]]),
+  L('wedding', 'Wedding Memories', 'occasion', [4, 5],
+    [[0, 0, .5, .62], [.5, 0, .5, .31], [.5, .31, .5, .31], [0, .62, 1, .38]]),
+  L('anniversary', 'Anniversary Collage', 'occasion', [1, 1],
+    [[0, 0, .6, .6], [.6, 0, .4, .3], [.6, .3, .4, .3], [0, .6, 1, .4]]),
+  L('family', 'Family Memories', 'occasion', [3, 2],
+    [[0, 0, .4, .62], [.4, 0, .6, .31], [.4, .31, .6, .31], [0, .62, .33, .38],
+     [.33, .62, .34, .38], [.67, .62, .33, .38]]),
+  L('travel', 'Travel Memories', 'occasion', [16, 9],
+    [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, .33, .5], [.33, .5, .34, .5], [.67, .5, .33, .5]]),
+  L('baby', 'Baby Memories', 'occasion', [4, 5],
+    [[0, 0, 1, .42], [0, .42, .5, .29], [.5, .42, .5, .29], [0, .71, 1, .29]]),
+  L('graduation', 'Graduation Collage', 'occasion', [3, 2],
+    [[0, 0, .34, 1], [.34, 0, .33, .5], [.67, 0, .33, .5], [.34, .5, .33, .5], [.67, .5, .33, .5]]),
+  L('friendship', 'Friendship Collage', 'occasion', [1, 1],
+    [[0, 0, 1, .3], [0, .3, .5, .7], [.5, .3, .25, .7], [.75, .3, .25, .7]])
+];
+const layoutById = id => LAYOUTS.find(l => l.id === id) || LAYOUTS.find(l => l.id === 'grid4');
+
+/* =====================================================================
+   BACKGROUNDS · FILTERS · TEMPLATES
+   ===================================================================== */
+const SOLIDS = [
+  ['White', '#FFFFFF'], ['Black', '#111318'], ['Cream', '#FFF6E9'], ['Pink', '#FCE7F3'],
+  ['Lavender', '#EDE9FE'], ['Blue', '#DBEAFE'], ['Green', '#DCFCE7'], ['Gray', '#E8E9F0']
+];
+const GRADIENTS = {
+  'Sunset': ['#FF7A59', '#FF3D77'],
+  'Purple Dream': ['#7357F5', '#C4B5FD'],
+  'Ocean Blue': ['#0EA5E9', '#22D3EE'],
+  'Cotton Candy': ['#F472B6', '#FBCFE8'],
+  'Peach Glow': ['#FDBA74', '#FDE68A'],
+  'Pastel Rainbow': ['#A78BFA', '#F472B6'],
+  'Midnight': ['#1E2030', '#4C3FB6']
+};
+const FILTERS = {
+  original: '',
+  grayscale: 'grayscale(1)',
+  sepia: 'sepia(1)',
+  brightness: 'brightness(1.25)',
+  contrast: 'contrast(1.25)',
+  saturation: 'saturate(1.65)',
+  warm: 'sepia(.3) saturate(1.45) hue-rotate(-12deg) brightness(1.05)',
+  cool: 'saturate(1.2) hue-rotate(14deg) brightness(1.03) contrast(1.05)',
+  vintage: 'sepia(.55) contrast(.92) brightness(1.06) saturate(.85)'
+};
+const FONTS = ['Plus Jakarta Sans', 'Georgia', 'Times New Roman', 'Courier New', 'Impact', 'Verdana', 'Trebuchet MS'];
+
+const TEMPLATES = [
+  { id: 't-minimal', name: 'Minimalist', cat: 'Minimalist', layout: 'minimalist', gap: 16, radius: 0, borderW: 0, bg: { type: 'solid', value: '#FFFFFF' } },
+  { id: 't-aesthetic', name: 'Aesthetic', cat: 'Aesthetic', layout: 'pinterest', gap: 10, radius: 18, borderW: 0, bg: { type: 'gradient', value: ['#A78BFA', '#F472B6'], angle: 135 } },
+  { id: 't-insta', name: 'Instagram', cat: 'Instagram', layout: 'igsq', gap: 6, radius: 0, borderW: 0, bg: { type: 'solid', value: '#FFFFFF' } },
+  { id: 't-birthday', name: 'Birthday', cat: 'Birthday', layout: 'birthday', gap: 10, radius: 20, borderW: 0, bg: { type: 'gradient', value: ['#F472B6', '#FBCFE8'], angle: 135 } },
+  { id: 't-wedding', name: 'Wedding', cat: 'Wedding', layout: 'wedding', gap: 16, radius: 4, borderW: 0, bg: { type: 'solid', value: '#FFF6E9' } },
+  { id: 't-travel', name: 'Travel', cat: 'Travel', layout: 'travel', gap: 8, radius: 12, borderW: 0, bg: { type: 'gradient', value: ['#0EA5E9', '#22D3EE'], angle: 140 } },
+  { id: 't-family', name: 'Family', cat: 'Family', layout: 'family', gap: 12, radius: 16, borderW: 0, bg: { type: 'solid', value: '#FFFFFF' } },
+  { id: 't-scrap', name: 'Scrapbook', cat: 'Scrapbook', layout: 'masonry', gap: 18, radius: 6, borderW: 3, bg: { type: 'solid', value: '#FFF6E9' } },
+  { id: 't-memories', name: 'Memories', cat: 'Memories', layout: 'largeCenter', gap: 10, radius: 24, borderW: 0, bg: { type: 'gradient', value: ['#FDBA74', '#FDE68A'], angle: 160 } },
+  { id: 't-modern', name: 'Modern', cat: 'Modern', layout: 'editorial', gap: 8, radius: 0, borderW: 0, bg: { type: 'solid', value: '#111318' } },
+  { id: 't-magazine', name: 'Magazine', cat: 'Magazine', layout: 'magazine', gap: 6, radius: 0, borderW: 0, bg: { type: 'solid', value: '#FFFFFF' } },
+  { id: 't-pin', name: 'Pinterest', cat: 'Pinterest', layout: 'pin', gap: 8, radius: 12, borderW: 0, bg: { type: 'gradient', value: ['#7357F5', '#C4B5FD'], angle: 120 } }
+];
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const DEFAULT_SETTINGS = () => ({
+  gap: 8, radius: 8, borderW: 0, borderColor: '#FFFFFF',
+  fit: 'cover', size: 'medium',
+  bg: { type: 'solid', value: '#FFFFFF' }
+});
+
+const state = {
+  images: [],                 // {id,name,url,img,thumb,rotate,flipH,flipV,filter,cropX,cropY}
+  selectedId: null,
+  layoutId: 'grid4',
+  ratio: [1, 1],
+  settings: DEFAULT_SETTINGS(),
+  texts: [],
+  stickers: [],
+  export: { format: 'png', quality: 0.9, longEdge: 2000, alpha: true }
+};
+
+let history = [];
+let historyIndex = -1;
+let activeCat = 'basic';
+let selectedTextId = null;
+
+function snapshot() {
+  return JSON.stringify({
+    layoutId: state.layoutId,
+    ratio: state.ratio,
+    settings: state.settings,
+    images: state.images.map(i => ({
+      id: i.id, rotate: i.rotate, flipH: i.flipH, flipV: i.flipV,
+      filter: i.filter, cropX: i.cropX, cropY: i.cropY
+    })),
+    texts: state.texts,
+    stickers: state.stickers
+  });
+}
+
+function pushHistory() {
+  const snap = snapshot();
+  if (historyIndex >= 0 && history[historyIndex] === snap) return;
+  history = history.slice(0, historyIndex + 1);
+  history.push(snap);
+  if (history.length > CFG.historyLimit) history.shift();
+  historyIndex = history.length - 1;
+  syncHistoryButtons();
+  persist();
+}
+
+function restoreSnapshot(json) {
+  let d;
+  try { d = JSON.parse(json); } catch (e) { return; }
+  state.layoutId = d.layoutId;
+  state.ratio = d.ratio;
+  state.settings = Object.assign(DEFAULT_SETTINGS(), d.settings);
+  state.texts = d.texts || [];
+  state.stickers = d.stickers || [];
+  // re-apply per-image edits by id, dropping edits for removed photos
+  const byId = new Map(state.images.map(i => [i.id, i]));
+  const keep = [];
+  (d.images || []).forEach(rec => {
+    const im = byId.get(rec.id);
+    if (!im) return;
+    im.rotate = rec.rotate; im.flipH = rec.flipH; im.flipV = rec.flipV;
+    im.filter = rec.filter; im.cropX = rec.cropX; im.cropY = rec.cropY;
+    keep.push(im);
+  });
+  state.images = keep;
+  if (!state.images.some(i => i.id === state.selectedId)) state.selectedId = null;
+  syncAllUI();
+  scheduleRender();
+}
+
+function undo() {
+  if (historyIndex <= 0) return;
+  historyIndex--;
+  restoreSnapshot(history[historyIndex]);
+  syncHistoryButtons();
+  toast('Undo');
+}
+function redo() {
+  if (historyIndex >= history.length - 1) return;
+  historyIndex++;
+  restoreSnapshot(history[historyIndex]);
+  syncHistoryButtons();
+  toast('Redo');
+}
+function syncHistoryButtons() {
+  const u = $('#btnUndo'), r = $('#btnRedo');
+  if (u) u.disabled = historyIndex <= 0;
+  if (r) r.disabled = historyIndex >= history.length - 1;
+}
+
+/* ---------- lightweight settings persistence (never stores photos) ---------- */
+let persistTimer = 0;
+function persist() {
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(CFG.storageKey, JSON.stringify({
+        layoutId: state.layoutId, ratio: state.ratio, settings: state.settings
+      }));
+    } catch (e) { /* private mode / quota — silently ignore */ }
+  }, 400);
+}
+function loadPersisted() {
+  try {
+    const raw = localStorage.getItem(CFG.storageKey);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.settings) state.settings = Object.assign(DEFAULT_SETTINGS(), d.settings);
+    if (d.ratio && Array.isArray(d.ratio)) state.ratio = d.ratio;
+    if (d.layoutId && layoutById(d.layoutId).id === d.layoutId) state.layoutId = d.layoutId;
+  } catch (e) { /* ignore corrupt state */ }
+}
+/* =====================================================================
+   PART 2: RENDERING ENGINE · PREVIEW · UPLOAD · FILMSTRIP · CANVAS DRAG
+   ===================================================================== */
+const canvas = $('#previewCanvas');
+const canvasFrame = $('#canvasFrame');
+const workspace = $('#workspace');
+const emptyState = $('#emptyState');
+
+const currentLayout = () => layoutById(state.layoutId);
+const currentSlots = () => currentLayout().slots;
+
+/* ---------- geometry helpers ---------- */
+function computeBox() {
+  const availW = Math.max(220, (workspace.clientWidth || 640) - 44);
+  const availH = Math.max(240, Math.min(window.innerHeight * 0.6, 660));
+  const rw = state.ratio[0], rh = state.ratio[1];
+  let w = availW, h = w * rh / rw;
+  if (h > availH) { h = availH; w = h * rw / rh; }
+  return { w: Math.max(120, Math.round(w)), h: Math.max(120, Math.round(h)) };
+}
+
+/* Cover/contain fit math — shared by rendering and crop dragging so the
+   exported image always matches what you see. */
+function fitImage(img, w, h, rotate, fit) {
+  const rot90 = (((rotate || 0) % 180) + 180) % 180 === 90;
+  const fitW = rot90 ? h : w;
+  const fitH = rot90 ? w : h;
+  const iw = img.naturalWidth || img.width || 1;
+  const ih = img.naturalHeight || img.height || 1;
+  const scale = fit === 'contain' ? Math.min(fitW / iw, fitH / ih) : Math.max(fitW / iw, fitH / ih);
+  const dw = iw * scale, dh = ih * scale;
+  const ew = rot90 ? dh : dw;   // extent of the rotated bitmap inside the box
+  const eh = rot90 ? dw : dh;
+  return { dw, dh, ew, eh, maxOX: Math.max(0, (ew - w) / 2), maxOY: Math.max(0, (eh - h) / 2) };
+}
+
+/* ---------- background ---------- */
+function drawBackground(ctx, W, H, transparent) {
+  if (transparent) return;                       // leave alpha for PNG export
+  const bg = state.settings.bg;
+  if (bg.type === 'solid') {
+    ctx.fillStyle = bg.value || '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+  } else if (bg.type === 'gradient') {
+    const [a, b] = bg.value;
+    const angle = ((bg.angle == null ? 135 : bg.angle) - 90) * Math.PI / 180;
+    const cx = W / 2, cy = H / 2;
+    const len = Math.abs(W * Math.cos(angle)) + Math.abs(H * Math.sin(angle));
+    const dx = Math.cos(angle) * len / 2, dy = Math.sin(angle) * len / 2;
+    const g = ctx.createLinearGradient(cx - dx, cy - dy, cx + dx, cy + dy);
+    g.addColorStop(0, a); g.addColorStop(1, b);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+function drawPlaceholder(ctx, x, y, w, h, r, index) {
+  ctx.save();
+  roundRectPath(ctx, x, y, w, h, r);
+  ctx.fillStyle = 'rgba(115,87,245,.055)';
+  ctx.fill();
+  ctx.setLineDash([8, 8]);
+  ctx.lineWidth = Math.max(1.5, r * 0.06 + 1);
+  ctx.strokeStyle = 'rgba(115,87,245,.4)';
+  ctx.stroke();
+  ctx.setLineDash([]);
+  const label = String(index + 1).padStart(2, '0');
+  const fs = Math.max(11, Math.min(w, h) * 0.16);
+  ctx.font = '500 ' + fs + "px 'JetBrains Mono', monospace";
+  ctx.fillStyle = 'rgba(115,87,245,.55)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  if (h > 34 && w > 46) ctx.fillText(label, x + w / 2, y + h / 2);
+  ctx.restore();
+}
+
+function drawPhoto(ctx, im, x, y, w, h, s) {
+  const st = state.settings;
+  const rad = Math.min(st.radius * s, w / 2, h / 2);
+  const bw = st.borderW * s;
+
+  ctx.save();
+  roundRectPath(ctx, x, y, w, h, rad);
+  ctx.clip();
+
+  const fit = fitImage(im.img, w, h, im.rotate, st.fit);
+  const ox = (im.cropX || 0) * fit.maxOX;
+  const oy = (im.cropY || 0) * fit.maxOY;
+
+  ctx.translate(x + w / 2 + ox, y + h / 2 + oy);
+  ctx.rotate((im.rotate || 0) * Math.PI / 180);
+  ctx.scale(im.flipH ? -1 : 1, im.flipV ? -1 : 1);
+
+  const f = FILTERS[im.filter];
+  if (f) { try { ctx.filter = f; } catch (e) { /* filter unsupported */ } }
+  try {
+    ctx.drawImage(im.img, -fit.dw / 2, -fit.dh / 2, fit.dw, fit.dh);
+  } catch (e) { /* broken bitmap */ }
+  try { ctx.filter = 'none'; } catch (e) {}
+  ctx.restore();
+
+  if (bw > 0) {
+    ctx.save();
+    roundRectPath(ctx, x + bw / 2, y + bw / 2, w - bw, h - bw, Math.max(0, rad - bw / 2));
+    ctx.lineWidth = bw;
+    ctx.strokeStyle = st.borderColor || '#FFFFFF';
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+/* ---------- stickers & text ---------- */
+function stickerPath(ctx, type) {
+  ctx.beginPath();
+  if (type === 'heart') {
+    ctx.moveTo(0, .32);
+    ctx.bezierCurveTo(0, -.18, -.52, -.18, -.52, .16);
+    ctx.bezierCurveTo(-.52, .5, -.16, .66, 0, .9);
+    ctx.bezierCurveTo(.16, .66, .52, .5, .52, .16);
+    ctx.bezierCurveTo(.52, -.18, 0, -.18, 0, .32);
+  } else if (type === 'star') {
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + i * Math.PI / 5;
+      const rad = i % 2 ? .42 : 1;
+      const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  } else if (type === 'sparkle') {
+    ctx.moveTo(0, -1);
+    ctx.quadraticCurveTo(.14, -.14, 1, 0);
+    ctx.quadraticCurveTo(.14, .14, 0, 1);
+    ctx.quadraticCurveTo(-.14, .14, -1, 0);
+    ctx.quadraticCurveTo(-.14, -.14, 0, -1);
+    ctx.closePath();
+  } else if (type === 'circle') {
+    ctx.arc(0, 0, .9, 0, Math.PI * 2);
+  } else if (type === 'flower') {
+    for (let i = 0; i < 5; i++) {
+      const ang = i * Math.PI * 2 / 5 - Math.PI / 2;
+      ctx.moveTo(Math.cos(ang) * .34, Math.sin(ang) * .34);
+      ctx.arc(Math.cos(ang) * .34, Math.sin(ang) * .34, .38, 0, Math.PI * 2);
+    }
+    ctx.moveTo(.2, 0); ctx.arc(0, 0, .2, 0, Math.PI * 2);
+  } else if (type === 'arrow') {
+    ctx.moveTo(-1, -.5); ctx.lineTo(.35, -.5); ctx.lineTo(.35, -1);
+    ctx.lineTo(1, 0); ctx.lineTo(.35, 1); ctx.lineTo(.35, .5); ctx.lineTo(-1, .5);
+    ctx.closePath();
+  }
+}
+
+function drawSticker(ctx, st, W, H, s) {
+  ctx.save();
+  ctx.translate(st.x * W, st.y * H);
+  ctx.rotate((st.rot || 0) * Math.PI / 180);
+  const size = st.size * s;
+  ctx.scale(size, size);
+  stickerPath(ctx, st.type);
+  ctx.fillStyle = st.color;
+  ctx.globalAlpha = st.opacity == null ? 1 : st.opacity;
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawText(ctx, t, W, H, s) {
+  const size = t.size * s;
+  ctx.save();
+  ctx.translate(t.x * W, t.y * H);
+  ctx.rotate((t.rot || 0) * Math.PI / 180);
+  ctx.font = (t.italic ? 'italic ' : '') + (t.bold ? '700 ' : '400 ') + size + "px '" + t.font + "', sans-serif";
+  ctx.fillStyle = t.color;
+  ctx.textAlign = t.align || 'center';
+  ctx.textBaseline = 'middle';
+  if (t.shadow) {
+    ctx.shadowColor = 'rgba(0,0,0,.38)';
+    ctx.shadowBlur = size * .18;
+    ctx.shadowOffsetY = size * .07;
+  }
+  ctx.fillText(t.text || '', 0, 0);
+  ctx.restore();
+}
+
+/* ---------- master render: identical code path for preview and export ---------- */
+function renderCollage(ctx, W, H, opts) {
+  opts = opts || {};
+  const s = W / CFG.ref;
+  ctx.clearRect(0, 0, W, H);
+  drawBackground(ctx, W, H, !!opts.transparent);
+
+  const slots = currentSlots();
+  const st = state.settings;
+  const gap = st.gap * s;
+  const rad = st.radius * s;
+
+  for (let i = 0; i < slots.length; i++) {
+    const sl = slots[i];
+    let x = sl[0] * W + gap / 2;
+    let y = sl[1] * H + gap / 2;
+    let w = sl[2] * W - gap;
+    let h = sl[3] * H - gap;
+    if (w <= 2 || h <= 2) continue;
+    const im = state.images[i];
+    if (im && im.img && im.img.naturalWidth) drawPhoto(ctx, im, x, y, w, h, s);
+    else drawPlaceholder(ctx, x, y, w, h, Math.min(rad, w / 2, h / 2), i);
+  }
+
+  state.stickers.forEach(st2 => drawSticker(ctx, st2, W, H, s));
+  state.texts.forEach(t => drawText(ctx, t, W, H, s));
+}
+
+/* ---------- preview scheduling ---------- */
+let rafId = 0;
+function scheduleRender() {
+  if (rafId) return;
+  rafId = requestAnimationFrame(() => { rafId = 0; renderPreview(); });
+}
+
+function renderPreview() {
+  const box = computeBox();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.style.width = box.w + 'px';
+  canvas.style.height = box.h + 'px';
+  const bw = Math.round(box.w * dpr), bh = Math.round(box.h * dpr);
+  if (canvas.width !== bw) canvas.width = bw;
+  if (canvas.height !== bh) canvas.height = bh;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  renderCollage(ctx, canvas.width, canvas.height, { transparent: state.settings.bg.type === 'transparent' });
+
+  const isEmpty = state.images.length === 0;
+  emptyState.style.display = isEmpty ? 'grid' : 'none';
+  canvasFrame.classList.toggle('is-transparent', state.settings.bg.type === 'transparent');
+  syncStatus();
+}
+
+function outputDims(longEdge) {
+  const rw = state.ratio[0], rh = state.ratio[1];
+  const edge = longEdge || CFG.sizes[state.settings.size] || 1600;
+  return rw >= rh
+    ? { w: edge, h: Math.round(edge * rh / rw) }
+    : { w: Math.round(edge * rw / rh), h: edge };
+}
+
+function syncStatus() {
+  const el = $('#tbStatus');
+  if (!el) return;
+  const lay = currentLayout();
+  const d = outputDims();
+  const extra = state.images.length > lay.slots.length
+    ? ' · ' + (state.images.length - lay.slots.length) + ' waiting'
+    : '';
+  el.textContent = state.images.length + ' photo' + (state.images.length === 1 ? '' : 's') +
+    ' · ' + lay.name + ' · ' + d.w + ' × ' + d.h + extra;
+  const cnt = $('#countLabel');
+  if (cnt) cnt.textContent = state.images.length + ' / ' + CFG.maxImages;
+  const gap = $('#specGap'), rad = $('#specRadius'), rat = $('#specRatio');
+  if (gap) gap.textContent = String(state.settings.gap).padStart(2, '0') + ' px';
+  if (rad) rad.textContent = String(state.settings.radius).padStart(2, '0') + ' px';
+  if (rat) rat.textContent = ratioLabel();
+  const pill = $('#zoomPill');
+  if (pill) pill.textContent = lay.slots.length + ' frames · ' + d.w + '×' + d.h;
+}
+
+function ratioLabel() {
+  const [a, b] = state.ratio;
+  const g = (x, y) => y ? g(y, x % y) : x;
+  const d = g(a, b);
+  return (a / d) + ':' + (b / d);
+}
+
+/* =====================================================================
+   UPLOAD SYSTEM — entirely local: object URLs only, no network
+   ===================================================================== */
+const ACCEPT = /^image\/(jpeg|png|webp|gif)$/i;
+
+function makeThumb(img) {
+  const c = document.createElement('canvas');
+  const size = 96;
+  const iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
+  const sc = Math.max(size / iw, size / ih);
+  c.width = size; c.height = size;
+  const cx = c.getContext('2d');
+  if (!cx) return '';
+  cx.drawImage(img, (size - iw * sc) / 2, (size - ih * sc) / 2, iw * sc, ih * sc);
+  try { return c.toDataURL('image/jpeg', 0.72); } catch (e) { return ''; }
+}
+
+function readFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!ACCEPT.test(file.type)) return reject(new Error('unsupported'));
+    if (file.size > CFG.maxFileMB * 1024 * 1024) return reject(new Error('too-big'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      if (!img.naturalWidth) { URL.revokeObjectURL(url); return reject(new Error('broken')); }
+      resolve({
+        id: uid(), name: file.name || 'photo.jpg', url, img,
+        thumb: makeThumb(img), rotate: 0, flipH: false, flipV: false,
+        filter: 'original', cropX: 0, cropY: 0
+      });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('broken')); };
+    img.src = url;
+  });
+}
+
+async function addFiles(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  const room = CFG.maxImages - state.images.length;
+  if (room <= 0) { toast('Photo limit reached (' + CFG.maxImages + '). Remove one to add another.', 'warn'); return; }
+
+  const prog = $('#uploadProgress');
+  if (prog) prog.classList.add('is-on');
+  let added = 0, failed = 0;
+
+  for (const file of files.slice(0, room)) {
+    try {
+      const rec = await readFile(file);
+      state.images.push(rec);
+      added++;
+    } catch (e) {
+      failed++;
+      if (e.message === 'too-big') toast('"' + (file.name || 'file') + '" is over 25 MB and was skipped.', 'err');
+      else toast('"' + (file.name || 'file') + '" could not be read as an image.', 'err');
+    }
+  }
+  if (files.length > room) toast((files.length - room) + ' photo(s) skipped — limit is ' + CFG.maxImages + '.', 'warn');
+  if (prog) prog.classList.remove('is-on');
+
+  if (added) {
+    renderFilmstrip();
+    scheduleRender();
+    pushHistory();
+    toast(added + ' photo' + (added === 1 ? '' : 's') + ' added', 'ok');
+    const lay = currentLayout();
+    if (state.images.length > lay.slots.length) {
+      toast('This layout holds ' + lay.slots.length + ' photos — the rest stay in your filmstrip.', 'warn');
+    }
+  } else if (failed) {
+    renderFilmstrip();
+  }
+}
+
+function removeImage(id) {
+  const idx = state.images.findIndex(i => i.id === id);
+  if (idx < 0) return;
+  const [gone] = state.images.splice(idx, 1);
+  if (gone) URL.revokeObjectURL(gone.url);
+  if (state.selectedId === id) state.selectedId = null;
+  renderFilmstrip();
+  syncImageTools();
+  scheduleRender();
+  pushHistory();
+}
+
+function clearImages() {
+  state.images.forEach(i => URL.revokeObjectURL(i.url));
+  state.images = [];
+  state.selectedId = null;
+  renderFilmstrip();
+  syncImageTools();
+  scheduleRender();
+  pushHistory();
+}
+
+function moveImage(fromId, toIndex) {
+  const from = state.images.findIndex(i => i.id === fromId);
+  if (from < 0) return;
+  const [rec] = state.images.splice(from, 1);
+  const target = clamp(toIndex, 0, state.images.length);
+  state.images.splice(target, 0, rec);
+  renderFilmstrip();
+  scheduleRender();
+  pushHistory();
+}
+
+async function replaceImage(id) {
+  const idx = state.images.findIndex(i => i.id === id);
+  if (idx < 0) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/jpeg,image/png,image/webp,image/gif';
+  input.onchange = async () => {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    try {
+      const rec = await readFile(f);
+      const old = state.images[idx];
+      if (old) URL.revokeObjectURL(old.url);
+      state.images[idx] = rec;
+      renderFilmstrip();
+      scheduleRender();
+      pushHistory();
+      toast('Photo replaced', 'ok');
+    } catch (e) {
+      toast('That file could not be read as an image.', 'err');
+    }
+  };
+  input.click();
+}
+
+/* ---------- filmstrip (contact sheet) ---------- */
+const dragState = { id: null };
+
+function renderFilmstrip() {
+  const list = $('#filmstrip');
+  const empty = $('#stripEmpty');
+  if (!list) return;
+  list.textContent = '';
+  if (empty) empty.style.display = state.images.length ? 'none' : 'block';
+
+  state.images.forEach((im, i) => {
+    const li = document.createElement('li');
+    li.className = 'frame' + (state.selectedId === im.id ? ' is-selected' : '');
+    li.dataset.id = im.id;
+    li.draggable = true;
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-label', 'Photo ' + (i + 1) + ': ' + im.name + '. Select, or press arrow keys to reorder.');
+
+    const idx = document.createElement('span');
+    idx.className = 'idx mono';
+    idx.textContent = String(i + 1).padStart(2, '0');
+
+    const thumb = document.createElement('img');
+    thumb.src = im.thumb || im.url;
+    thumb.alt = '';
+    thumb.loading = 'lazy';
+
+    const meta = document.createElement('div');
+    const nm = document.createElement('div');
+    nm.className = 'fname';
+    nm.textContent = im.name;
+    const sub = document.createElement('div');
+    sub.className = 'fmeta';
+    const edits = [];
+    if (im.rotate) edits.push('R' + im.rotate);
+    if (im.flipH || im.flipV) edits.push('FLIP');
+    if (im.filter && im.filter !== 'original') edits.push(im.filter.slice(0, 6).toUpperCase());
+    sub.textContent = edits.length ? edits.join(' ·') : (im.img.naturalWidth + '×' + im.img.naturalHeight);
+    meta.append(nm, sub);
+
+    const btns = document.createElement('div');
+    btns.className = 'fbtns';
+    btns.append(
+      makeIconBtn('replace', 'Replace this photo', 'M4 7V4h16v3M20 17v3H4v-3M8 12h8', () => replaceImage(im.id)),
+      makeIconBtn('remove', 'Remove this photo', 'M18 6 6 18M6 6l12 12', () => removeImage(im.id), true)
+    );
+
+    li.append(idx, thumb, meta, btns);
+
+    li.addEventListener('click', e => {
+      if (e.target.closest('.icon-btn')) return;
+      selectImage(im.id);
+    });
+    li.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectImage(im.id); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); moveImage(im.id, i - 1); focusFrame(im.id); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveImage(im.id, i + 1); focusFrame(im.id); }
+    });
+    li.addEventListener('dragstart', e => {
+      dragState.id = im.id;
+      li.classList.add('dragging');
+      try { e.dataTransfer.setData('text/plain', im.id); e.dataTransfer.effectAllowed = 'move'; } catch (err) {}
+    });
+    li.addEventListener('dragend', () => {
+      li.classList.remove('dragging');
+      dragState.id = null;
+      $$('.frame').forEach(f => f.classList.remove('drop-before'));
+    });
+    li.addEventListener('dragover', e => {
+      if (!dragState.id || dragState.id === im.id) return;
+      e.preventDefault();
+      li.classList.add('drop-before');
+    });
+    li.addEventListener('dragleave', () => li.classList.remove('drop-before'));
+    li.addEventListener('drop', e => {
+      e.preventDefault();
+      li.classList.remove('drop-before');
+      if (dragState.id && dragState.id !== im.id) moveImage(dragState.id, i);
+    });
+
+    list.appendChild(li);
+  });
+}
+
+function focusFrame(id) {
+  const el = $('.frame[data-id="' + id + '"]');
+  if (el) el.focus();
+}
+
+function makeIconBtn(kind, label, path, onClick, danger) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'icon-btn' + (danger ? ' danger' : '');
+  b.title = label;
+  b.setAttribute('aria-label', label);
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.9');
+  svg.setAttribute('stroke-linecap', 'round');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', path);
+  svg.appendChild(p);
+  b.appendChild(svg);
+  b.addEventListener('click', ev => { ev.stopPropagation(); onClick(); });
+  return b;
+}
+
+function selectImage(id) {
+  state.selectedId = state.selectedId === id ? null : id;
+  renderFilmstrip();
+  syncImageTools();
+  const p = $('#panelPhotos');
+  if (p && window.matchMedia('(max-width:1024px)').matches) openMobilePanel('photos');
+}
+
+function selectedImage() {
+  return state.images.find(i => i.id === state.selectedId) || null;
+}
+
+function syncImageTools() {
+  const box = $('#imageTools');
+  const im = selectedImage();
+  if (!box) return;
+  box.hidden = !im;
+  if (!im) return;
+  const sel = $('#imgFilter');
+  if (sel) sel.value = im.filter || 'original';
+  $$('#imageTools [data-rot]').forEach(b => b.classList.remove('is-on'));
+  $$('#imageTools [data-flip]').forEach(b => {
+    b.classList.toggle('is-on', (b.dataset.flip === 'h' && im.flipH) || (b.dataset.flip === 'v' && im.flipV));
+  });
+}
+
+/* =====================================================================
+   CANVAS POINTER INTERACTION — select, crop pan, move text/stickers
+   ===================================================================== */
+let drag = null;
+
+function hitTestText(px, py) {
+  const rect = canvas.getBoundingClientRect();
+  const W = rect.width, H = rect.height, s = W / CFG.ref;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  for (let i = state.texts.length - 1; i >= 0; i--) {
+    const t = state.texts[i];
+    const size = t.size * s;
+    ctx.save();
+    ctx.font = (t.italic ? 'italic ' : '') + (t.bold ? '700 ' : '400 ') + size + "px '" + t.font + "', sans-serif";
+    const w = Math.max(30, ctx.measureText(t.text || ' ').width);
+    ctx.restore();
+    const cx = t.x * W, cy = t.y * H;
+    const rot = (t.rot || 0) * Math.PI / 180;
+    const dx = px - cx, dy = py - cy;
+    const lx = dx * Math.cos(-rot) - dy * Math.sin(-rot);
+    const ly = dx * Math.sin(-rot) + dy * Math.cos(-rot);
+    const anchor = t.align === 'left' ? w / 2 : t.align === 'right' ? -w / 2 : 0;
+    if (lx >= anchor - w / 2 - 8 && lx <= anchor + w / 2 + 8 && Math.abs(ly) <= size * 0.75 + 8) {
+      return { kind: 'text', obj: t };
+    }
+  }
+  for (let i = state.stickers.length - 1; i >= 0; i--) {
+    const st = state.stickers[i];
+    const size = st.size * s;
+    const cx = st.x * W, cy = st.y * H;
+    if (Math.hypot(px - cx, py - cy) <= size + 8) return { kind: 'sticker', obj: st };
+  }
+  return null;
+}
+
+function slotAt(nx, ny) {
+  const slots = currentSlots();
+  for (let i = slots.length - 1; i >= 0; i--) {
+    const s = slots[i];
+    if (nx >= s[0] && nx <= s[0] + s[2] && ny >= s[1] && ny <= s[1] + s[3]) return i;
+  }
+  return -1;
+}
+
+canvas.addEventListener('pointerdown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  const nx = px / rect.width, ny = py / rect.height;
+
+  const hit = hitTestText(px, py);
+  if (hit) {
+    drag = { type: hit.kind, obj: hit.obj, dx: 0, dy: 0 };
+    if (hit.kind === 'text') { selectedTextId = hit.obj.id; renderTextList(); openPtTab('text'); }
+    canvas.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    return;
+  }
+
+  const idx = slotAt(nx, ny);
+  if (idx >= 0 && state.images[idx]) {
+    const im = state.images[idx];
+    if (state.selectedId !== im.id) selectImage(im.id);
+    const slots = currentSlots();
+    const s = slots[idx];
+    const w = s[2] * rect.width, h = s[3] * rect.height;
+    const fit = fitImage(im.img, w, h, im.rotate, state.settings.fit);
+    drag = { type: 'crop', img: im, maxOX: fit.maxOX, maxOY: fit.maxOY, lastX: px, lastY: py, moved: false };
+    canvas.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  }
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const rect = canvas.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+
+  if (drag.type === 'crop') {
+    const dx = px - drag.lastX, dy = py - drag.lastY;
+    drag.lastX = px; drag.lastY = py;
+    if (Math.abs(dx) + Math.abs(dy) > 0) drag.moved = true;
+    if (drag.maxOX > 0) drag.img.cropX = clamp((drag.img.cropX || 0) + dx / drag.maxOX, -1, 1);
+    if (drag.maxOY > 0) drag.img.cropY = clamp((drag.img.cropY || 0) + dy / drag.maxOY, -1, 1);
+    scheduleRender();
+  } else {
+    drag.obj.x = clamp(px / rect.width, 0.02, 0.98);
+    drag.obj.y = clamp(py / rect.height, 0.03, 0.97);
+    scheduleRender();
+  }
+});
+
+function endDrag() {
+  if (!drag) return;
+  const wasDrag = drag.type;
+  drag = null;
+  if (wasDrag === 'crop') { renderFilmstrip(); }
+  pushHistory();
+}
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+/* =====================================================================
+   DROP ZONE
+   ===================================================================== */
+function wireDropzone() {
+  const dz = $('#dropzone');
+  const input = $('#fileInput');
+  if (!dz || !input) return;
+
+  dz.addEventListener('click', () => input.click());
+  dz.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+  });
+  input.addEventListener('change', () => { addFiles(input.files); input.value = ''; });
+
+  ['dragenter', 'dragover'].forEach(ev => {
+    dz.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dz.classList.add('is-drag'); });
+    document.addEventListener(ev, e => e.preventDefault());
+  });
+  ['dragleave', 'drop'].forEach(ev => {
+    dz.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dz.classList.remove('is-drag'); });
+  });
+  dz.addEventListener('drop', e => {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  // dropping anywhere on the workspace also uploads
+  workspace.addEventListener('dragover', e => e.preventDefault());
+  workspace.addEventListener('drop', e => {
+    e.preventDefault();
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  });
+}
+/* =====================================================================
+   PART 3: CONTROL BINDINGS · LAYOUT GALLERY · BACKGROUND PANEL
+   ===================================================================== */
+function paintRange(input) {
+  const min = +input.min || 0, max = +input.max || 100;
+  const p = ((+input.value - min) / (max - min)) * 100;
+  input.style.setProperty('--p', p + '%');
+}
+
+function bindRange(sel, key, outSel, unit) {
+  const input = $(sel), out = $(outSel);
+  if (!input) return;
+  // seed the control from restored state instead of overwriting it
+  if (state.settings[key] != null) input.value = state.settings[key];
+  const apply = () => {
+    state.settings[key] = +input.value;
+    if (out) out.textContent = input.value + (unit || '');
+    paintRange(input);
+    scheduleRender();
+  };
+  input.addEventListener('input', apply);
+  input.addEventListener('change', () => { apply(); pushHistory(); });
+  apply();
+}
+
+function syncRange(sel, key, outSel, unit) {
+  const input = $(sel), out = $(outSel);
+  if (!input) return;
+  input.value = state.settings[key];
+  if (out) out.textContent = state.settings[key] + (unit || '');
+  paintRange(input);
+}
+
+/* ---------- panel tabs (right instrument panel) ---------- */
+function openPtTab(name) {
+  $$('.ptabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  $$('.ptab').forEach(p => { p.hidden = p.dataset.panel !== name; });
+}
+function openMobilePanel(which) {
+  const photos = $('#panelPhotos'), tools = $('#panelTools');
+  if (!photos || !tools) return;
+  const isPhotos = which === 'photos';
+  photos.classList.toggle('is-open', isPhotos);
+  tools.classList.toggle('is-open', !isPhotos);
+  $('#mtabPhotos').setAttribute('aria-selected', String(isPhotos));
+  $('#mtabTools').setAttribute('aria-selected', String(!isPhotos));
+}
+
+/* ---------- layout gallery ---------- */
+function buildMini(container, slots, ratio, gap, radius, color) {
+  container.textContent = '';
+  if (ratio) container.style.aspectRatio = ratio[0] + '/' + ratio[1];
+  const g = gap == null ? 2 : gap;
+  const r = radius == null ? 3 : radius;
+  slots.forEach(sl => {
+    const i = document.createElement('i');
+    i.style.left = 'calc(' + (sl[0] * 100) + '% + ' + (g / 2) + 'px)';
+    i.style.top = 'calc(' + (sl[1] * 100) + '% + ' + (g / 2) + 'px)';
+    i.style.width = 'calc(' + (sl[2] * 100) + '% - ' + g + 'px)';
+    i.style.height = 'calc(' + (sl[3] * 100) + '% - ' + g + 'px)';
+    i.style.borderRadius = r + 'px';
+    if (color) i.style.background = color;
+    container.appendChild(i);
+  });
+}
+
+function renderCatChips() {
+  const wrap = $('#catChips');
+  if (!wrap) return;
+  wrap.textContent = '';
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (activeCat === c.id ? ' is-on' : '');
+    b.type = 'button';
+    b.textContent = c.name;
+    b.addEventListener('click', () => { activeCat = c.id; renderCatChips(); renderLayoutGrid(); });
+    wrap.appendChild(b);
+  });
+}
+
+function renderLayoutGrid() {
+  const grid = $('#layoutGrid');
+  if (!grid) return;
+  grid.textContent = '';
+  LAYOUTS.filter(l => l.cat === activeCat).forEach(lay => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'layout-card' + (state.layoutId === lay.id ? ' is-on' : '');
+    b.setAttribute('aria-pressed', String(state.layoutId === lay.id));
+    b.title = lay.name + ' — ' + lay.slots.length + ' photos';
+
+    const mini = document.createElement('span');
+    mini.className = 'mini';
+    buildMini(mini, lay.slots, lay.ratio);
+
+    const name = document.createElement('span');
+    name.className = 'lname';
+    name.textContent = lay.name;
+
+    const cnt = document.createElement('span');
+    cnt.className = 'lcount mono';
+    cnt.textContent = lay.slots.length + ' PH';
+
+    b.append(mini, name, cnt);
+    b.addEventListener('click', () => setLayout(lay.id));
+    grid.appendChild(b);
+  });
+}
+
+function setLayout(id, opts) {
+  const lay = layoutById(id);
+  const changed = state.layoutId !== lay.id;
+  state.layoutId = lay.id;
+  if (!opts || opts.keepRatio !== true) state.ratio = lay.ratio.slice();
+  renderLayoutGrid();
+  syncRatioUI();
+  scheduleRender();
+  if (changed && !(opts && opts.silent)) {
+    pushHistory();
+    const overflow = state.images.length - lay.slots.length;
+    if (overflow > 0) toast(lay.name + ' holds ' + lay.slots.length + ' photos — ' + overflow + ' stay in your filmstrip.', 'warn');
+    else toast(lay.name + ' applied', 'ok');
+  }
+}
+
+/* ---------- background panel ---------- */
+function bgKey(bg) {
+  if (bg.type === 'solid') return 'solid:' + bg.value;
+  if (bg.type === 'gradient') return 'grad:' + bg.value.join('|');
+  if (bg.type === 'custom') return 'custom:' + bg.value.join('|') + ':' + bg.angle;
+  return bg.type;
+}
+
+function renderBackgroundPanel() {
+  const sw = $('#solidSwatches');
+  if (sw) {
+    sw.textContent = '';
+    SOLIDS.forEach(([name, hex]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'swatch' + (state.settings.bg.type === 'solid' && state.settings.bg.value === hex ? ' is-on' : '');
+      b.style.background = hex;
+      b.title = name + ' background';
+      b.setAttribute('aria-label', name + ' background');
+      const s = document.createElement('span');
+      s.textContent = name;
+      b.appendChild(s);
+      b.addEventListener('click', () => setBg({ type: 'solid', value: hex }));
+      sw.appendChild(b);
+    });
+  }
+  const gl = $('#gradList');
+  if (gl) {
+    gl.textContent = '';
+    Object.keys(GRADIENTS).forEach(name => {
+      const [a, b2] = GRADIENTS[name];
+      const el = document.createElement('button');
+      el.type = 'button';
+      const on = state.settings.bg.type === 'gradient' && state.settings.bg.value[0] === a;
+      el.className = 'grad-item' + (on ? ' is-on' : '');
+      el.style.background = 'linear-gradient(135deg,' + a + ',' + b2 + ')';
+      el.title = name + ' gradient';
+      const lab = document.createElement('span');
+      lab.textContent = name;
+      el.appendChild(lab);
+      el.addEventListener('click', () => setBg({ type: 'gradient', value: [a, b2], angle: 135 }));
+      gl.appendChild(el);
+    });
+  }
+}
+
+function setBg(bg, opts) {
+  state.settings.bg = bg;
+  state.settings.customGradientApplied = false;
+  renderBackgroundPanel();
+  scheduleRender();
+  if (!(opts && opts.silent)) pushHistory();
+}
+
+/* ---------- ratio / size / fit UI ---------- */
+function syncRatioUI() {
+  const key = state.ratio.join(',');
+  $$('#ratioSeg button').forEach(b => b.classList.toggle('is-on', b.dataset.ratio === key));
+  const customBtn = $('#ratioSeg button[data-ratio="custom"]');
+  const known = $$('#ratioSeg button').some(b => b.dataset.ratio === key);
+  if (customBtn) customBtn.classList.toggle('is-on', !known);
+  const box = $('#customRatio');
+  if (box) box.hidden = known;
+}
+
+function wireControls() {
+  bindRange('#rGap', 'gap', '#oGap', ' px');
+  bindRange('#rRadius', 'radius', '#oRadius', ' px');
+  bindRange('#rBorder', 'borderW', '#oBorder', ' px');
+
+  const bc = $('#cBorder');
+  if (bc) {
+    bc.value = state.settings.borderColor;
+    bc.addEventListener('input', () => { state.settings.borderColor = bc.value; scheduleRender(); });
+    bc.addEventListener('change', pushHistory);
+  }
+
+  $$('#ratioSeg button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.ratio === 'custom') {
+      $('#customRatio').hidden = false;
+      $$('#ratioSeg button').forEach(x => x.classList.remove('is-on'));
+      b.classList.add('is-on');
+      applyCustomRatio();
+      return;
+    }
+    const [a, c] = b.dataset.ratio.split(',').map(Number);
+    state.ratio = [a, c];
+    syncRatioUI();
+    scheduleRender();
+    pushHistory();
+  }));
+  ['#crW', '#crH'].forEach(sel => {
+    const el = $(sel);
+    if (el) el.addEventListener('change', applyCustomRatio);
+  });
+
+  $$('#sizeSeg button').forEach(b => b.addEventListener('click', () => {
+    state.settings.size = b.dataset.size;
+    $$('#sizeSeg button').forEach(x => x.classList.toggle('is-on', x === b));
+    scheduleRender();
+    pushHistory();
+  }));
+
+  $$('#fitSeg button').forEach(b => b.addEventListener('click', () => {
+    state.settings.fit = b.dataset.fit;
+    $$('#fitSeg button').forEach(x => x.classList.toggle('is-on', x === b));
+    scheduleRender();
+    pushHistory();
+  }));
+
+  /* background panel controls */
+  const cc = $('#cCustom');
+  if (cc) cc.addEventListener('input', () => setBg({ type: 'solid', value: cc.value }, { silent: true }));
+  if (cc) cc.addEventListener('change', pushHistory);
+  $$('.ptab [data-bg]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.bg === 'transparent') setBg({ type: 'transparent' });
+    if (b.dataset.bg === 'custom') {
+      setBg({ type: 'gradient', value: [$('#cgA').value, $('#cgB').value], angle: +$('#cgAngle').value });
+      state.settings.customGradientApplied = true;
+      toast('Custom gradient applied', 'ok');
+    }
+  }));
+  const angle = $('#cgAngle');
+  if (angle) {
+    angle.addEventListener('input', () => {
+      $('#oAngle').textContent = angle.value + '°';
+      paintRange(angle);
+      if (state.settings.bg.type === 'gradient' && state.settings.customGradientApplied) {
+        setBg({ type: 'gradient', value: [$('#cgA').value, $('#cgB').value], angle: +angle.value }, { silent: true });
+      }
+    });
+    paintRange(angle);
+  }
+
+  /* per-image tools */
+  const sel = $('#imgFilter');
+  if (sel) sel.addEventListener('change', () => {
+    const im = selectedImage();
+    if (!im) return;
+    im.filter = sel.value;
+    scheduleRender();
+    renderFilmstrip();
+    pushHistory();
+  });
+  $$('#imageTools [data-rot]').forEach(b => b.addEventListener('click', () => {
+    const im = selectedImage();
+    if (!im) return;
+    im.rotate = (((im.rotate + +b.dataset.rot) % 360) + 360) % 360;
+    im.cropX = 0; im.cropY = 0;
+    scheduleRender(); renderFilmstrip(); pushHistory();
+  }));
+  $$('#imageTools [data-flip]').forEach(b => b.addEventListener('click', () => {
+    const im = selectedImage();
+    if (!im) return;
+    if (b.dataset.flip === 'h') im.flipH = !im.flipH; else im.flipV = !im.flipV;
+    syncImageTools(); scheduleRender(); pushHistory();
+  }));
+  const cropReset = $('#imageTools [data-crop="reset"]');
+  if (cropReset) cropReset.addEventListener('click', () => {
+    const im = selectedImage();
+    if (!im) return;
+    im.cropX = 0; im.cropY = 0;
+    scheduleRender(); pushHistory();
+    toast('Crop reset');
+  });
+}
+
+function applyCustomRatio() {
+  const w = clamp(parseInt($('#crW').value, 10) || 4, 1, 40);
+  const h = clamp(parseInt($('#crH').value, 10) || 5, 1, 40);
+  $('#crW').value = w; $('#crH').value = h;
+  state.ratio = [w, h];
+  syncRatioUI();
+  scheduleRender();
+  pushHistory();
+}
+
+/* ---------- master UI sync (used by undo/redo/reset/template) ---------- */
+function syncAllUI() {
+  syncRange('#rGap', 'gap', '#oGap', ' px');
+  syncRange('#rRadius', 'radius', '#oRadius', ' px');
+  syncRange('#rBorder', 'borderW', '#oBorder', ' px');
+  const bc = $('#cBorder'); if (bc) bc.value = state.settings.borderColor;
+  $$('#sizeSeg button').forEach(x => x.classList.toggle('is-on', x.dataset.size === state.settings.size));
+  $$('#fitSeg button').forEach(x => x.classList.toggle('is-on', x.dataset.fit === state.settings.fit));
+  syncRatioUI();
+  renderLayoutGrid();
+  renderCatChips();
+  renderBackgroundPanel();
+  renderFilmstrip();
+  syncImageTools();
+  renderTextList();
+  renderStickerList();
+  syncHistoryButtons();
+}
+/* =====================================================================
+   PART 4: TEXT · STICKERS · TEMPLATES · EXPORT · ADS · SITE BEHAVIOUR
+   ===================================================================== */
+
+/* ---------- TEXT ---------- */
+function defaultText() {
+  return {
+    id: uid(), text: 'Your headline', x: 0.5, y: 0.86, size: 66,
+    color: '#FFFFFF', font: 'Plus Jakarta Sans', bold: true, italic: false,
+    align: 'center', rot: 0, shadow: true
+  };
+}
+
+function addText() {
+  const t = defaultText();
+  state.texts.push(t);
+  selectedTextId = t.id;
+  renderTextList();
+  scheduleRender();
+  pushHistory();
+  toast('Text added — drag it on the canvas to position', 'ok');
+}
+
+function removeText(id) {
+  state.texts = state.texts.filter(t => t.id !== id);
+  if (selectedTextId === id) selectedTextId = null;
+  renderTextList();
+  scheduleRender();
+  pushHistory();
+}
+
+function renderTextList() {
+  const host = $('#textList');
+  if (!host) return;
+  host.textContent = '';
+  if (!state.texts.length) {
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = 'No text yet. Add a headline, a date or a caption.';
+    host.appendChild(p);
+    return;
+  }
+
+  state.texts.forEach(t => {
+    const box = document.createElement('div');
+    box.className = 'text-item' + (selectedTextId === t.id ? ' is-on' : '');
+
+    const head = document.createElement('div');
+    head.className = 'row';
+    head.style.marginBottom = '8px';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = t.text;
+    input.setAttribute('aria-label', 'Text content');
+    input.addEventListener('input', () => { t.text = input.value; scheduleRender(); });
+    input.addEventListener('change', pushHistory);
+    input.addEventListener('focus', () => { selectedTextId = t.id; });
+
+    const del = makeIconBtn('remove', 'Delete text', 'M18 6 6 18M6 6l12 12', () => removeText(t.id), true);
+    del.style.flex = 'none';
+    head.append(input, del);
+
+    const font = document.createElement('select');
+    font.setAttribute('aria-label', 'Font family');
+    FONTS.forEach(f => {
+      const o = document.createElement('option');
+      o.value = f; o.textContent = f;
+      if (f === t.font) o.selected = true;
+      font.appendChild(o);
+    });
+    font.addEventListener('change', () => { t.font = font.value; scheduleRender(); pushHistory(); });
+
+    const style = document.createElement('div');
+    style.className = 'seg tight';
+    style.style.margin = '8px 0';
+    [['B', 'bold'], ['I', 'italic'], ['L', 'left'], ['C', 'center'], ['R', 'right'], ['Shadow', 'shadow']].forEach(([label, key]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.title = key;
+      if (key === 'bold' || key === 'italic' || key === 'shadow') b.classList.toggle('is-on', !!t[key]);
+      else b.classList.toggle('is-on', t.align === key);
+      if (key === 'bold') b.style.fontWeight = '800';
+      if (key === 'italic') b.style.fontStyle = 'italic';
+      b.addEventListener('click', () => {
+        if (['left', 'center', 'right'].includes(key)) t.align = key;
+        else t[key] = !t[key];
+        renderTextList();
+        scheduleRender();
+        pushHistory();
+      });
+      style.appendChild(b);
+    });
+
+    const sizeRow = document.createElement('div');
+    sizeRow.className = 'range-row';
+    const size = document.createElement('input');
+    size.type = 'range'; size.min = '14'; size.max = '180'; size.value = t.size;
+    size.setAttribute('aria-label', 'Font size');
+    const sizeOut = document.createElement('output');
+    sizeOut.className = 'readout';
+    sizeOut.textContent = t.size + 'px';
+    paintRange(size);
+    size.addEventListener('input', () => {
+      t.size = +size.value;
+      sizeOut.textContent = t.size + 'px';
+      paintRange(size);
+      scheduleRender();
+    });
+    size.addEventListener('change', pushHistory);
+    sizeRow.append(size, sizeOut);
+
+    const rotRow = document.createElement('div');
+    rotRow.className = 'range-row';
+    const rot = document.createElement('input');
+    rot.type = 'range'; rot.min = '-180'; rot.max = '180'; rot.value = t.rot || 0;
+    rot.setAttribute('aria-label', 'Text rotation');
+    const rotOut = document.createElement('output');
+    rotOut.className = 'readout';
+    rotOut.textContent = (t.rot || 0) + '°';
+    paintRange(rot);
+    rot.addEventListener('input', () => {
+      t.rot = +rot.value;
+      rotOut.textContent = t.rot + '°';
+      paintRange(rot);
+      scheduleRender();
+    });
+    rot.addEventListener('change', pushHistory);
+    rotRow.append(rot, rotOut);
+
+    const color = document.createElement('input');
+    color.type = 'color';
+    color.value = t.color;
+    color.setAttribute('aria-label', 'Text color');
+    color.addEventListener('input', () => { t.color = color.value; scheduleRender(); });
+    color.addEventListener('change', pushHistory);
+
+    const hint = document.createElement('p');
+    hint.className = 'hint';
+    hint.textContent = 'Drag the text on the canvas to move it.';
+
+    box.append(head, font, style, sizeRow, rotRow, color, hint);
+    box.addEventListener('pointerdown', () => { selectedTextId = t.id; });
+    host.appendChild(box);
+  });
+}
+
+/* ---------- STICKERS ---------- */
+const STICKERS = [
+  ['heart', 'Heart', 'M12 20s-7-4.5-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.5 12 20 12 20Z'],
+  ['star', 'Star', 'M12 3.5 14.4 9l5.6.5-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5 9.6 9 12 3.5Z'],
+  ['circle', 'Circle', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z'],
+  ['sparkle', 'Sparkle', 'M12 3c.6 4.5 4.5 8.4 9 9-4.5.6-8.4 4.5-9 9-.6-4.5-4.5-8.4-9-9 4.5-.6 8.4-4.5 9-9Z'],
+  ['flower', 'Flower', 'M12 4a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3-3Z'],
+  ['arrow', 'Arrow', 'M4 10h9V6l7 6-7 6v-4H4Z']
+];
+
+function renderStickerButtons() {
+  const grid = $('#stickerGrid');
+  if (!grid) return;
+  grid.textContent = '';
+  STICKERS.forEach(([type, label, path]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sticker-btn';
+    b.title = 'Add ' + label.toLowerCase() + ' sticker';
+    b.setAttribute('aria-label', 'Add ' + label + ' sticker');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', path);
+    svg.appendChild(p);
+    b.appendChild(svg);
+    b.addEventListener('click', () => {
+      state.stickers.push({
+        id: uid(), type, x: 0.5, y: 0.3, size: 74,
+        color: type === 'heart' || type === 'sparkle' ? '#F472B6' : '#7357F5', rot: 0
+      });
+      renderStickerList();
+      scheduleRender();
+      pushHistory();
+      toast(label + ' added', 'ok');
+    });
+    grid.appendChild(b);
+  });
+}
+
+function renderStickerList() {
+  const host = $('#stickerList');
+  if (!host) return;
+  host.textContent = '';
+  state.stickers.forEach(st => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'sticker-item';
+    const name = document.createElement('span');
+    name.textContent = st.type.charAt(0).toUpperCase() + st.type.slice(1);
+
+    const size = document.createElement('input');
+    size.type = 'range'; size.min = '24'; size.max = '220'; size.value = st.size;
+    size.setAttribute('aria-label', st.type + ' size');
+    paintRange(size);
+    size.addEventListener('input', () => { st.size = +size.value; scheduleRender(); });
+    size.addEventListener('change', pushHistory);
+
+    const del = makeIconBtn('remove', 'Delete sticker', 'M18 6 6 18M6 6l12 12', () => {
+      state.stickers = state.stickers.filter(s => s.id !== st.id);
+      renderStickerList(); scheduleRender(); pushHistory();
+    }, true);
+
+    rowEl.append(name, size, del);
+    host.appendChild(rowEl);
+  });
+}
+
+/* ---------- TEMPLATE GALLERY ---------- */
+function applyTemplate(t, opts) {
+  state.layoutId = t.layout;
+  state.ratio = layoutById(t.layout).ratio.slice();
+  state.settings.gap = t.gap;
+  state.settings.radius = t.radius;
+  state.settings.borderW = t.borderW;
+  state.settings.bg = JSON.parse(JSON.stringify(t.bg));
+  syncAllUI();
+  scheduleRender();
+  if (!(opts && opts.silent)) {
+    pushHistory();
+    toast(t.name + ' template applied', 'ok');
+    scrollToSection('#editor');
+  }
+}
+
+function renderTemplates() {
+  const grid = $('#templateGrid');
+  if (!grid) return;
+  grid.textContent = '';
+  TEMPLATES.forEach(t => {
+    const card = document.createElement('article');
+    card.className = 'tpl-card';
+
+    const prev = document.createElement('div');
+    prev.className = 'tpl-preview';
+    if (t.bg.type === 'solid') prev.style.background = t.bg.value;
+    else if (t.bg.type === 'gradient') prev.style.background = 'linear-gradient(' + (t.bg.angle || 135) + 'deg,' + t.bg.value[0] + ',' + t.bg.value[1] + ')';
+    const lay = layoutById(t.layout);
+    const inner = document.createElement('div');
+    inner.style.cssText = 'position:absolute;inset:0';
+    buildMini(inner, lay.slots, null, 5, t.radius ? Math.min(t.radius, 9) : 1, 'rgba(255,255,255,.95)');
+    prev.appendChild(inner);
+
+    const meta = document.createElement('div');
+    meta.className = 'tpl-meta';
+    const h3 = document.createElement('h3');
+    h3.textContent = t.name;
+    const cat = document.createElement('span');
+    cat.className = 'tpl-cat mono';
+    cat.textContent = t.cat;
+    meta.append(h3, cat);
+
+    const apply = document.createElement('button');
+    apply.className = 'btn btn-sm btn-block';
+    apply.type = 'button';
+    apply.textContent = 'Apply template';
+    apply.addEventListener('click', () => applyTemplate(t));
+
+    card.append(prev, meta, apply);
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- IDEA MOSAICS ---------- */
+const PHOTOS = {
+  '11091807': ['https://images.pexels.com/photos/11091807/pexels-photo-11091807.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Family standing in front of a historic building'],
+  '11091818': ['https://images.pexels.com/photos/11091818/pexels-photo-11091818.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Parents with a baby visiting a historic building'],
+  '5479885': ['https://images.pexels.com/photos/5479885/pexels-photo-5479885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Mother holding a child by a temple gate'],
+  '5915599': ['https://images.pexels.com/photos/5915599/pexels-photo-5915599.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Family on a beach at sunset'],
+  '30692825': ['https://images.pexels.com/photos/30692825/pexels-photo-30692825.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Group celebrating a birthday with cake and balloons'],
+  '7155966': ['https://images.pexels.com/photos/7155966/pexels-photo-7155966.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Kids enjoying a birthday party with cake and hats'],
+  '7337107': ['https://images.pexels.com/photos/7337107/pexels-photo-7337107.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Friends eating birthday cake together'],
+  '30870953': ['https://images.pexels.com/photos/30870953/pexels-photo-30870953.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Friends celebrating with balloons and party hats'],
+  '18195782': ['https://images.pexels.com/photos/18195782/pexels-photo-18195782.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Bride and groom celebrating their wedding day'],
+  '7777910': ['https://images.pexels.com/photos/7777910/pexels-photo-7777910.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Joyful newlyweds smiling on their wedding day'],
+  '3673464': ['https://images.pexels.com/photos/3673464/pexels-photo-3673464.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Close-up of a bride and groom embracing'],
+  '34489061': ['https://images.pexels.com/photos/34489061/pexels-photo-34489061.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Outdoor wedding couple holding hands'],
+  '36713424': ['https://images.pexels.com/photos/36713424/pexels-photo-36713424.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Friends celebrating an outdoor birthday party'],
+  '35329741': ['https://images.pexels.com/photos/35329741/pexels-photo-35329741.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Celebratory birthday gathering with friends'],
+  '4175659': ['https://images.pexels.com/photos/4175659/pexels-photo-4175659.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Newlywed couple by the ocean'],
+  '28967918': ['https://images.pexels.com/photos/28967918/pexels-photo-28967918.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'People enjoying a sunny day by the waterfront'],
+  '41003': ['https://images.pexels.com/photos/41003/blue-summer-woman-mom-41003.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', 'Mother and baby relaxing on a beach']
+};
+
+function buildMosaics() {
+  $$('.mosaic').forEach(m => {
+    if (m.childElementCount) return;
+    const ids = (m.dataset.photos || '').split(',').map(s => s.trim()).filter(Boolean);
+    ids.forEach(id => {
+      const rec = PHOTOS[id];
+      if (!rec) return;
+      const img = document.createElement('img');
+      img.src = rec[0];
+      img.alt = rec[1] + ' — collage example';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 470; img.height = 325;
+      m.appendChild(img);
+    });
+  });
+}
+
+/* =====================================================================
+   EXPORT ENGINE — renders the artwork fresh at full resolution
+   ===================================================================== */
+function setExportSummary() {
+  const el = $('#exportSummary');
+  if (!el) return;
+  const d = outputDims(state.export.longEdge);
+  const q = state.export.quality >= 0.95 ? 'Maximum' : state.export.quality >= 0.85 ? 'High' : 'Standard';
+  el.textContent = state.export.format.toUpperCase() + ' · ' + d.w + '×' + d.h + ' · ' + q +
+    (state.export.format === 'png' && state.export.alpha ? ' · alpha' : '');
+}
+
+function openExport() {
+  const m = $('#exportModal');
+  if (!m) return;
+  setExportSummary();
+  m.classList.add('is-open');
+  $('#exportGo').focus();
+}
+function closeExport() {
+  const m = $('#exportModal');
+  if (m) m.classList.remove('is-open');
+}
+
+async function performExport() {
+  const go = $('#exportGo');
+  const original = go.textContent;
+  go.disabled = true;
+  go.innerHTML = '<span class="spinner" aria-hidden="true"></span> Rendering…';
+
+  try {
+    const fmt = state.export.format;
+    const dims = outputDims(state.export.longEdge);
+    const pixels = dims.w * dims.h;
+    if (dims.w > 16384 || dims.h > 16384 || pixels > 40000000) {
+      toast('That resolution is beyond this browser\'s canvas limit. Choose a smaller size.', 'err');
+      return;
+    }
+    const c = document.createElement('canvas');
+    try { c.width = dims.w; c.height = dims.h; }
+    catch (e) { toast('This device could not allocate a ' + dims.w + '×' + dims.h + ' canvas.', 'err'); return; }
+    if (c.width !== dims.w) { toast('Output resolution too large for this device.', 'err'); return; }
+
+    const ctx = c.getContext('2d');
+    if (!ctx) { toast('Canvas is unavailable in this browser.', 'err'); return; }
+
+    const transparent = fmt === 'png' && state.export.alpha && state.settings.bg.type === 'transparent';
+    renderCollage(ctx, c.width, c.height, { transparent });
+
+    const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
+    const blob = await new Promise(res => {
+      try { c.toBlob(b => res(b), mime, state.export.quality); }
+      catch (e) { res(null); }
+    });
+    if (!blob) { toast('Export failed — try a lower resolution or JPEG.', 'err'); return; }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'my-photo-collage.' + (fmt === 'png' ? 'png' : 'jpg');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    closeExport();
+    toast('Downloaded ' + a.download + ' (' + Math.max(1, Math.round(blob.size / 1024)) + ' KB)', 'ok');
+  } catch (err) {
+    console.error(err);
+    toast('Something went wrong while rendering. Try a smaller output size.', 'err');
+  } finally {
+    go.disabled = false;
+    go.textContent = original;
+    setExportSummary();
+  }
+}
+
+function wireExport() {
+  const fmt = $('#exFormat'), size = $('#exSize'), q = $('#exQuality'), alpha = $('#exAlpha');
+  if (fmt) fmt.addEventListener('change', () => {
+    state.export.format = fmt.value;
+    $('#qualityField').style.display = fmt.value === 'png' ? 'none' : '';
+    $('#alphaField').style.display = fmt.value === 'png' ? '' : 'none';
+    setExportSummary();
+  });
+  if (size) size.addEventListener('change', () => { state.export.longEdge = +size.value; setExportSummary(); });
+  if (q) q.addEventListener('change', () => { state.export.quality = +q.value; setExportSummary(); });
+  if (alpha) alpha.addEventListener('change', () => { state.export.alpha = alpha.checked; setExportSummary(); });
+  $('#btnDownload').addEventListener('click', openExport);
+  $('#btnOpenExport').addEventListener('click', openExport);
+  $('#exportClose').addEventListener('click', closeExport);
+  $('#exportCancel').addEventListener('click', closeExport);
+  $('#exportGo').addEventListener('click', performExport);
+  $('#exportModal').addEventListener('click', e => { if (e.target.id === 'exportModal') closeExport(); });
+  $('#qualityField').style.display = 'none';   // PNG selected by default
+  $('#alphaField').style.display = '';        // transparency applies to PNG
+}
+
+/* =====================================================================
+   ADSTERRA INIT — collapses empty slots so no blank gaps remain
+   ===================================================================== */
+function initAds() {
+  $$('.ad-slot').forEach(slot => {
+    if (!ADS_ENABLED) { slot.remove(); return; }
+    const frame = slot.querySelector('.ad-frame');
+    const hasAd = !!frame && !!frame.querySelector('script,ins,iframe,a,img,div,span[class]');
+    slot.classList.toggle('is-collapsed', !hasAd);
+  });
+}
+
+/* =====================================================================
+   SITE BEHAVIOUR: navigation, FAQ, reveals, shortcuts
+   ===================================================================== */
+function scrollToSection(sel) {
+  const el = $(sel);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function wireSite() {
+  $('#year').textContent = new Date().getFullYear();
+
+  $$('[data-scroll]').forEach(b => b.addEventListener('click', () => {
+    scrollToSection(b.dataset.scroll);
+    if (b.dataset.openTab) openPtTab(b.dataset.openTab);
+    if (window.matchMedia('(max-width:1024px)').matches) openMobilePanel('tools');
+  }));
+
+  const toggle = $('#navToggle'), menu = $('#mobileMenu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const header = $('.site-header');
+  const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* active section highlighting */
+  if ('IntersectionObserver' in window) {
+    const links = $$('.nav-links a');
+    const secObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['home', 'editor', 'templates', 'features', 'how', 'faq'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) secObs.observe(el);
+    });
+
+    /* entrance reveals */
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); revObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    $$('.reveal').forEach(el => revObs.observe(el));
+  } else {
+    $$('.reveal').forEach(el => el.classList.add('is-in'));
+  }
+
+  /* FAQ accordion */
+  $$('.faq-item').forEach(item => {
+    const btn = $('.faq-q', item), panel = $('.faq-a', item);
+    btn.addEventListener('click', () => {
+      const open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      panel.style.maxHeight = open ? panel.scrollHeight + 40 + 'px' : '0px';
+    });
+  });
+
+  /* placeholder footer links — honest, non-broken */
+  $$('[data-placeholder]').forEach(b => b.addEventListener('click', () => {
+    toast('"' + b.dataset.placeholder + '" is a placeholder — add that page before publishing.', 'warn');
+  }));
+
+  /* idea cards */
+  $$('.idea-link').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.layout;
+    setLayout(id, { silent: true });
+    if (b.dataset.bg) setBg({ type: 'solid', value: b.dataset.bg }, { silent: true });
+    if (b.dataset.gradient && GRADIENTS[b.dataset.gradient]) {
+      const [a, c] = GRADIENTS[b.dataset.gradient];
+      setBg({ type: 'gradient', value: [a, c], angle: 135 }, { silent: true });
+    }
+    pushHistory();
+    scrollToSection('#editor');
+    if (window.matchMedia('(max-width:1024px)').matches) openMobilePanel('tools');
+    openPtTab('layouts');
+    toast(layoutById(id).name + ' layout loaded', 'ok');
+  }));
+
+  /* toolbar */
+  $('#btnUndo').addEventListener('click', undo);
+  $('#btnRedo').addEventListener('click', redo);
+  $('#btnReset').addEventListener('click', resetEditor);
+  $('#btnPreview').addEventListener('click', e => {
+    const on = document.body.classList.toggle('preview-mode');
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    requestAnimationFrame(() => { renderPreview(); });
+  });
+  $('#btnAddMore').addEventListener('click', () => $('#fileInput').click());
+  $('#btnAddText').addEventListener('click', () => { openPtTab('text'); addText(); });
+  $('#btnStartOver').addEventListener('click', () => {
+    if (!confirm('Start over? This clears your uploaded photos and restores every setting to its default.')) return;
+    clearImages();
+    state.settings = DEFAULT_SETTINGS();
+    state.layoutId = 'grid4';
+    state.ratio = [1, 1];
+    state.texts = [];
+    state.stickers = [];
+    state.selectedId = null;
+    selectedTextId = null;
+    syncAllUI();
+    scheduleRender();
+    pushHistory();
+    toast('Fresh canvas — ready for new photos', 'ok');
+  });
+  $('#btnClearPhotos').addEventListener('click', () => {
+    if (!state.images.length) { toast('No photos to clear.'); return; }
+    if (confirm('Remove all ' + state.images.length + ' uploaded photos?')) { clearImages(); toast('All photos cleared'); }
+  });
+
+  /* keyboard shortcuts */
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'select' || tag === 'textarea';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) {
+      e.preventDefault();
+      e.shiftKey ? redo() : undo();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !typing) {
+      e.preventDefault(); redo();
+    } else if (e.key === 'Escape') {
+      closeExport();
+      if (document.body.classList.contains('preview-mode')) {
+        document.body.classList.remove('preview-mode');
+        $('#btnPreview').setAttribute('aria-pressed', 'false');
+        requestAnimationFrame(renderPreview);
+      }
+    } else if ((e.key === 'Delete' || e.key === 'Backspace') && !typing && state.selectedId) {
+      removeImage(state.selectedId);
+    }
+  });
+
+  /* prevent losing an active session */
+  window.addEventListener('beforeunload', e => {
+    if (state.images.length) { e.preventDefault(); e.returnValue = ''; }
+  });
+}
+
+function resetEditor() {
+  if (!confirm('Reset all collage settings to their defaults? Your photos stay in the filmstrip.')) return;
+  state.settings = DEFAULT_SETTINGS();
+  state.layoutId = 'grid4';
+  state.ratio = [1, 1];
+  state.texts = [];
+  state.stickers = [];
+  state.selectedId = null;
+  selectedTextId = null;
+  syncAllUI();
+  scheduleRender();
+  pushHistory();
+  toast('Editor reset to defaults', 'ok');
+}
+
+/* ---------- resize handling ---------- */
+function wireResize() {
+  let t = 0;
+  const onResize = () => { clearTimeout(t); t = setTimeout(renderPreview, 90); };
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(onResize);
+    ro.observe(workspace);
+  }
+}
+
+/* =====================================================================
+   INITIALIZATION
+   ===================================================================== */
+function init() {
+  loadPersisted();
+  renderCatChips();
+  renderLayoutGrid();
+  renderBackgroundPanel();
+  renderTemplates();
+  renderStickerButtons();
+  renderTextList();
+  renderStickerList();
+  buildMosaics();
+  wireControls();
+  wireDropzone();
+  wireExport();
+  wireSite();
+  wireResize();
+  initAds();
+
+  $$('.ptabs button').forEach(b => b.addEventListener('click', () => openPtTab(b.dataset.tab)));
+  $$('.editor-tabs button').forEach(b => b.addEventListener('click', () => {
+    openMobilePanel(b.id === 'mtabPhotos' ? 'photos' : 'tools');
+  }));
+  openMobilePanel('photos');
+  openPtTab('layouts');
+
+  // hero / spec readouts follow the live settings
+  syncAllUI();
+  renderFilmstrip();
+  renderPreview();
+  pushHistory();
+
+  // gentle first-run hint
+  if (!state.images.length) {
+    setTimeout(() => toast('Drop your first photos on the left — everything stays on your device.', 'ok'), 900);
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
